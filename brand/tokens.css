@@ -1,0 +1,168 @@
+/*
+ * Сієста — design tokens
+ * Source of truth for colour, type, radii and shadows. See brandbook.html.
+ *
+ * Contrast ratios in comments are WCAG 2.1, computed (not estimated).
+ * Text pairs need 4.5:1 (AA). Borders and focus rings need 3:1.
+ */
+
+:root {
+  /* ---------- Navy ---------- */
+  --navy-950: #04152b;
+  --navy-900: #061f3d; /* footer, deepest surface */
+  --navy-800: #082c54; /* BRAND NAVY: logo background, headings on light */
+  --navy-700: #0e3b6e; /* hover for navy surfaces */
+  --navy-600: #174e8c; /* links on light */
+  --navy-500: #2a66ad; /* focus ring on light */
+  --navy-400: #5b8ac6;
+  --navy-300: #93b2da;
+  --navy-200: #c4d5eb; /* muted text on navy */
+  --navy-100: #e4ecf6;
+  --navy-50: #f3f6fb;
+
+  /* ---------- Gold ---------- */
+  --gold-50: #fcf7eb;
+  --gold-100: #f6ebd0; /* badge background */
+  --gold-200: #e9d6a8; /* LOGO CREAM: logo and headings on navy */
+  --gold-300: #e0c483; /* accent text and focus ring on navy */
+  --gold-400: #d2ac5c; /* primary button hover */
+  --gold-500: #c4953b; /* BRAND GOLD: button fill, rules, icons. Never text on light */
+  --gold-600: #a67a29; /* large text (24px+) on light only */
+  --gold-700: #85601d; /* gold TEXT on light backgrounds */
+  --gold-800: #684a17; /* text on gold-100 */
+  --gold-900: #4b3511;
+
+  /* ---------- Cream ---------- */
+  --cream-50: #fdfbf6; /* page background */
+  --cream-100: #f8f3e8; /* alternate section */
+  --cream-200: #efe7d6;
+  --cream-300: #dfd4be;
+
+  /* ---------- Neutral ---------- */
+  --white: #ffffff;
+  --ink: #0b1a2c; /* body text */
+  --slate-700: #33465e;
+  --slate-600: #4a5c73;
+  --slate-500: #5e6f85; /* muted text: the lightest grey allowed for text */
+  --slate-400: #7c8a9d; /* input borders only, never text */
+  --slate-300: #bcc5d0;
+  --slate-200: #dce2e9; /* decorative dividers */
+
+  /* ---------- Status ---------- */
+  --success: #1b7a4b;
+  --danger: #b42318;
+  --coral: #c8442b; /* "гаряча ціна" badge fill, white text 4.86:1 */
+
+  /* ---------- Semantic: light surfaces ---------- */
+  --color-bg: var(--cream-50);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--cream-100);
+  --color-text: var(--ink); /* 16.95:1 on bg, 17.52:1 on surface */
+  --color-text-secondary: var(--slate-600); /* 6.18:1 on surface-alt */
+  --color-text-muted: var(--slate-500); /* 4.97:1 on bg, 5.14:1 on surface, 4.64:1 on surface-alt */
+  --color-heading: var(--navy-800); /* 13.55:1 on bg */
+  --color-link: var(--navy-600); /* 8.11:1 on bg */
+  --color-accent: var(--gold-500); /* fills and decoration only on light */
+  --color-accent-text: var(--gold-700); /* 5.51:1 on bg, 5.69:1 on surface, 5.15:1 on surface-alt */
+  --color-border: var(--slate-200); /* decorative */
+  --color-border-strong: var(--slate-400); /* inputs: 3.51:1 on surface, 3.40:1 on bg */
+  --color-focus: var(--navy-500); /* 5.83:1 on surface, 5.64:1 on bg */
+
+  /* ---------- Semantic: navy surfaces ---------- */
+  --color-bg-inverse: var(--navy-800);
+  --color-bg-inverse-deep: var(--navy-900);
+  --color-text-inverse: var(--cream-50); /* 13.55:1 on navy-800 */
+  --color-text-inverse-muted: var(--navy-200); /* 9.38:1 on navy-800, 11.06:1 on navy-900 */
+  --color-heading-inverse: var(--gold-200); /* 9.77:1 on navy-800, 11.52:1 on navy-900 */
+  --color-accent-inverse: var(--gold-300); /* 8.27:1 on navy-800 */
+  --color-link-inverse: var(--gold-400); /* 6.54:1 on navy-800 */
+  --color-border-inverse: rgb(233 214 168 / 0.22);
+  --color-focus-inverse: var(--gold-300); /* 8.27:1 on navy-800 */
+
+  /* ---------- Buttons ---------- */
+  --button-primary-bg: var(--gold-500);
+  --button-primary-bg-hover: var(--gold-400);
+  --button-primary-text: var(--navy-900); /* 6.06:1, hover 7.71:1 */
+  --button-secondary-bg: var(--navy-800);
+  --button-secondary-bg-hover: var(--navy-700);
+  --button-secondary-text: var(--cream-50); /* 13.55:1, hover 10.86:1 */
+
+  /* ---------- Fonts ----------
+   * The --font-* variables on the left come from next/font/google:
+   *   Cormorant_Garamond  -> --font-cormorant   (headings)
+   *   Wix_Madefor_Text    -> --font-wix-text    (body, UI)
+   *   Wix_Madefor_Display -> --font-wix-display (uppercase labels, buttons)
+   * All three need subsets: ['cyrillic', 'latin'].
+   * Without next/font the fallback inside var() loads the family by its plain name.
+   */
+  --font-display: var(--font-cormorant, "Cormorant Garamond"), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-wix-text, "Wix Madefor Text"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-label: var(--font-wix-display, "Wix Madefor Display"), var(--font-body);
+
+  /* ---------- Type scale (size / line-height) ---------- */
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 4.5rem); /* 44 -> 72, hero only */
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem); /* 36 -> 52 */
+  --text-h2: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem); /* 30 -> 40 */
+  --text-h3: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); /* 24 -> 28 */
+  --text-h4: 1.25rem; /* 20, set in body font, weight 700 */
+  --text-lead: 1.1875rem; /* 19 */
+  --text-body: 1.0625rem; /* 17 */
+  --text-small: 0.9375rem; /* 15 */
+  --text-caption: 0.8125rem; /* 13 */
+  --text-label: 0.75rem; /* 12, uppercase, tracked */
+
+  --leading-display: 1.04;
+  --leading-heading: 1.12;
+  --leading-body: 1.6;
+  --leading-tight: 1.35;
+
+  --weight-display: 600;
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-label: 700;
+
+  --tracking-display: -0.01em;
+  --tracking-label: 0.18em; /* echoes the logo tagline */
+  --tracking-button: 0.06em;
+  --numeric-display: lining-nums; /* font-variant-numeric for digits set in the display font (prices, years) */
+
+  /* ---------- Space ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --container: 76rem;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 6px; /* badges, small controls */
+  --radius-md: 12px; /* inputs, buttons */
+  --radius-lg: 20px; /* cards */
+  --radius-xl: 28px; /* hero, large panels */
+  --radius-pill: 999px;
+
+  /* ---------- Shadows (navy tinted, never pure black) ---------- */
+  --shadow-sm: 0 1px 2px rgb(6 31 61 / 0.06), 0 1px 3px rgb(6 31 61 / 0.08);
+  --shadow-md: 0 4px 10px rgb(6 31 61 / 0.06), 0 10px 24px rgb(6 31 61 / 0.08);
+  --shadow-lg: 0 12px 24px rgb(6 31 61 / 0.08), 0 28px 56px rgb(6 31 61 / 0.14);
+  --shadow-gold: 0 8px 20px rgb(196 149 59 / 0.28); /* primary button hover */
+
+  /* ---------- Photo overlays ----------
+   * Worst case is a pure white photo underneath. Navy-900 at 0.72 opacity then
+   * gives cream-50 text 6.46:1 and gold-200 text 4.66:1. Keep text inside the
+   * part of the gradient that is at least 0.72 opaque.
+   */
+  --overlay-flat: rgb(6 31 61 / 0.72); /* text anywhere on the photo */
+  --overlay-bottom: linear-gradient(180deg, rgb(6 31 61 / 0) 20%, rgb(6 31 61 / 0.72) 60%, rgb(6 31 61 / 0.9) 100%); /* text in the bottom 40% */
+  --overlay-card: linear-gradient(180deg, rgb(6 31 61 / 0) 45%, rgb(6 31 61 / 0.78) 82%, rgb(6 31 61 / 0.9) 100%); /* one-line label in the bottom 18% */
+  --overlay-hero: linear-gradient(90deg, rgb(4 21 43 / 0.9) 0%, rgb(6 31 61 / 0.74) 50%, rgb(6 31 61 / 0.1) 100%); /* text in the left half */
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
+}

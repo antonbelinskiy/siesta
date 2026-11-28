@@ -1,0 +1,188 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CtaBand } from "@/components/CtaBand";
+import { CountryBreadcrumbs } from "@/components/countries/CountryBreadcrumbs";
+import { CountryGallery } from "@/components/countries/CountryGallery";
+import { CountryHero } from "@/components/countries/CountryHero";
+import { countries, getCountry } from "@/content/countries";
+import { pageMetadata } from "../../_seo/metadata";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+/** All eight countries are prerendered at build time. */
+export function generateStaticParams() {
+  return countries.map(({ slug }) => ({ slug }));
+}
+
+// An unknown slug must answer with a real 404, not a 200 page that says "not
+// found". Two settings make that happen:
+// - `ensureStatic = "navigation"`: for a slug outside generateStaticParams,
+//   the server finishes rendering before it responds, so `notFound()` below
+//   can still set the status code. Without it Next.js sends the shared shell
+//   first, and by then the response is already a 200.
+// - `instant = false`: the page reads the slug before rendering anything, so a
+//   navigation waits for the server. The eight pages are prerendered, so the
+//   wait is short.
+export const ensureStatic = "navigation";
+export const instant = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const country = getCountry(slug);
+  if (!country) return {};
+
+  const base = pageMetadata({
+    title: `Відпочинок ${country.nameIn}: факти, сезон, фото — «Сієста»`,
+    description: `${country.hook}. Цікаві факти про ${country.nameAbout}, сильні сторони відпочинку та найкращий сезон.`,
+    path: `/countries/${country.slug}`,
+  });
+
+  // Share the country's own photo instead of the site-wide picture.
+  const images = [
+    {
+      url: country.hero.src,
+      width: country.hero.width,
+      height: country.hero.height,
+      alt: country.hero.alt,
+    },
+  ];
+
+  return {
+    ...base,
+    openGraph: { ...base.openGraph, images },
+    twitter: { ...base.twitter, images },
+  };
+}
+
+const sectionTitle = "mt-3 font-display text-4xl font-semibold text-navy-800";
+
+const chip =
+  "inline-flex min-h-11 items-center rounded-button border-2 border-navy-800/20 px-5 font-semibold text-navy-800 transition hover:border-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-500";
+
+export default async function CountryPage({ params }: Props) {
+  const { slug } = await params;
+  const country = getCountry(slug);
+  if (!country) notFound();
+
+  const others = countries.filter((other) => other.slug !== country.slug);
+
+  return (
+    <>
+      <CountryHero country={country} />
+
+      <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
+        <CountryBreadcrumbs country={country} />
+      </div>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[2fr_1fr] lg:items-start">
+        <div>
+          <h2 className="font-display text-4xl font-semibold text-navy-800">
+            Відпочинок {country.nameIn}
+          </h2>
+          <p className="mt-5 text-lg text-slate-700">{country.intro}</p>
+        </div>
+
+        <aside
+          aria-label="Коротко про відпочинок"
+          className="card border-t-4 border-gold-500 p-7"
+        >
+          <dl className="space-y-5">
+            <div>
+              <dt className="eyebrow text-gold-700">Найкращий сезон</dt>
+              <dd className="mt-2 text-slate-700">{country.bestSeason}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow text-gold-700">Кому підійде</dt>
+              <dd className="mt-2 text-slate-700">{country.suits}</dd>
+            </div>
+          </dl>
+          <Link href="/#search" className="btn btn-secondary mt-7 w-full">
+            Підібрати тур
+          </Link>
+        </aside>
+      </section>
+
+      <section
+        aria-labelledby="facts-title"
+        className="mx-auto max-w-6xl px-5 pb-16 sm:px-8"
+      >
+        <p className="eyebrow text-gold-700">Цікаві факти</p>
+        <h2 id="facts-title" className={sectionTitle}>
+          Що варто знати про {country.nameAbout}
+        </h2>
+        <ol className="mt-8 grid gap-6 md:grid-cols-2">
+          {country.facts.map((fact, index) => (
+            <li key={fact} className="card flex gap-5 p-6">
+              <span
+                aria-hidden
+                className="font-display text-4xl font-semibold leading-none text-gold-700"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="text-slate-700">{fact}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="strengths-title" className="bg-cream-100">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <p className="eyebrow text-gold-700">Сильні сторони</p>
+          <h2 id="strengths-title" className={sectionTitle}>
+            Чим хороший відпочинок {country.nameIn}
+          </h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {country.strengths.map((strength) => (
+              <li
+                key={strength.title}
+                className="card border-t-4 border-gold-500 p-7"
+              >
+                <h3 className="font-display text-2xl font-semibold text-navy-800">
+                  {strength.title}
+                </h3>
+                <p className="mt-3 text-slate-600">{strength.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="gallery-title"
+        className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+      >
+        <p className="eyebrow text-gold-700">Фото</p>
+        <h2 id="gallery-title" className={`${sectionTitle} mb-8`}>
+          {country.name} у фото
+        </h2>
+        <CountryGallery country={country} />
+      </section>
+
+      <section
+        aria-labelledby="others-title"
+        className="mx-auto max-w-6xl px-5 pb-16 sm:px-8"
+      >
+        <h2
+          id="others-title"
+          className="font-display text-3xl font-semibold text-navy-800"
+        >
+          Інші напрямки
+        </h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {others.map((other) => (
+            <li key={other.slug}>
+              <Link href={`/countries/${other.slug}`} className={chip}>
+                {other.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

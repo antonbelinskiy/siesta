@@ -1,0 +1,47 @@
+/* Brand colours for the IT-Tour modules.
+   IT-Tour loads its own stylesheets after ours, so these rules need
+   !important to win. Keep them few: the markup belongs to IT-Tour and can
+   change without notice. */
+
+/* Search module */
+#itTourWidget .fd-b,
+#itTourWidget .fd-nav_item.active {
+  background-color: var(--color-navy-800) !important;
+}
+
+#itTourWidget .fd-find {
+  background-color: var(--color-gold-500) !important;
+}
+
+/* IT-Tour forces white text on this button with an !important rule of its
+   own; white on gold is unreadable (1.9:1). The extra id outranks it. */
+#itTourWidgetWrapper #itTourWidget a.fd-find {
+  color: var(--color-navy-900) !important;
+}
+
+/* Inactive tab labels are grey #808080 at 12px by default: too faint on white. */
+#itTourWidgetWrapper #itTourWidget a.fd-nav_item:not(.active) {
+  color: var(--color-navy-800) !important;
+}
+
+#itTourWidget .fd-find:hover {
+  background-color: var(--color-gold-400) !important;
+}
+
+/* Hot tours showcase */
+
+/* The page has its own heading; the module's title is set in the cabinet. */
+#showcase_hotprice_v3_showcase_module .itt_hs_name {
+  display: none !important;
+}
+
+/* The filter bar has white icons and no background until a colour scheme is
+   saved in the cabinet. */
+#showcase_hotprice_v3_showcase_module .itt_hs_header {
+  background-color: var(--color-navy-800) !important;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+#showcase_hotprice_v3_showcase_module .itt_hs_price_wrap {
+  background-color: var(--color-navy-800) !important;
+}

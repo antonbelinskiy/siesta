@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Brand palette, radii and shadows. Mirrors brand/tokens.css: when the brand
+   changes, change it there first, then here. How each colour may be used
+   (which pairs pass contrast) is documented in brand/brandbook.html. */
+@theme {
+  --color-navy-950: #04152b;
+  --color-navy-900: #061f3d; /* header, footer */
+  --color-navy-800: #082c54; /* brand navy: surfaces, headings on light */
+  --color-navy-700: #0e3b6e; /* hover for navy surfaces */
+  --color-navy-600: #174e8c; /* links on light */
+  --color-navy-500: #2a66ad; /* focus ring on light */
+  --color-navy-400: #5b8ac6;
+  --color-navy-300: #93b2da;
+  --color-navy-200: #c4d5eb; /* muted text on navy */
+  --color-navy-100: #e4ecf6;
+  --color-navy-50: #f3f6fb;
+
+  --color-gold-50: #fcf7eb;
+  --color-gold-100: #f6ebd0;
+  --color-gold-200: #e9d6a8; /* logo cream: logo and headings on navy */
+  --color-gold-300: #e0c483; /* accent text and focus ring on navy */
+  --color-gold-400: #d2ac5c; /* primary button hover */
+  --color-gold-500: #c4953b; /* brand gold: fills and rules, never text on light */
+  --color-gold-600: #a67a29;
+  --color-gold-700: #85601d; /* gold text on light */
+  --color-gold-800: #684a17;
+  --color-gold-900: #4b3511;
+
+  --color-cream-50: #fdfbf6; /* page background */
+  --color-cream-100: #f8f3e8; /* alternate section */
+  --color-cream-200: #efe7d6;
+  --color-cream-300: #dfd4be;
+
+  --color-ink: #0b1a2c; /* body text */
+  --color-slate-700: #33465e;
+  --color-slate-600: #4a5c73; /* secondary text */
+  --color-slate-500: #5e6f85; /* lightest grey allowed for text */
+  --color-slate-400: #7c8a9d; /* input borders only */
+  --color-slate-300: #bcc5d0;
+  --color-slate-200: #dce2e9;
+
+  --color-coral: #c8442b; /* hot-price badge */
+
+  --radius-button: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-card: 0 4px 10px rgb(6 31 61 / 0.06), 0 10px 24px rgb(6 31 61 / 0.08);
+  --shadow-panel: 0 12px 24px rgb(6 31 61 / 0.08), 0 28px 56px rgb(6 31 61 / 0.14);
+  --shadow-gold: 0 8px 20px rgb(196 149 59 / 0.28);
+}
+
+/* The --font-* variables on the right are set by next/font in layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-wix-text), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-label: var(--font-wix-display), var(--font-wix-text), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-cream-50);
+  color: var(--color-ink);
+}
+
+/* Cormorant's default figures are old-style and jump around the line; years
+   and prices in headings use lining figures. */
+.font-display {
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+  /* Uppercase label above a heading. Add the colour where it is used:
+     text-gold-300 on navy, text-gold-700 on light. */
+  .eyebrow {
+    @apply font-label text-xs font-bold uppercase tracking-[0.18em];
+  }
+
+  .card {
+    @apply rounded-card bg-white shadow-card ring-1 ring-navy-900/10;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button border-2 border-transparent px-6 py-2.5 font-label text-[0.9375rem] font-bold tracking-[0.06em] transition focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  /* Gold, the main action. */
+  .btn-primary {
+    @apply bg-gold-500 text-navy-900 hover:bg-gold-400 hover:shadow-gold focus-visible:outline-gold-300;
+  }
+
+  /* Navy, the main action on a light background. */
+  .btn-secondary {
+    @apply bg-navy-800 text-cream-50 hover:bg-navy-700 focus-visible:outline-navy-500;
+  }
+
+  /* Outlined, second action on navy. */
+  .btn-ghost {
+    @apply border-gold-200/55 text-gold-200 hover:border-gold-200 hover:bg-gold-200/10 focus-visible:outline-gold-300;
+  }
+
+  /* Outlined, second action on a light background. */
+  .btn-outline {
+    @apply border-navy-800/30 text-navy-800 hover:border-navy-800 focus-visible:outline-navy-500;
+  }
+}
+
+/* Reserve room for the IT-Tour modules so the page does not jump while their
+   scripts load. */
+.ittour-search {
+  min-height: 260px;
+}
+
+.ittour-showcase {
+  min-height: 600px;
+}
+
+@media (min-width: 1024px) {
+  .ittour-search {
+    min-height: 200px;
+  }
+}
