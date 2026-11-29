@@ -171,6 +171,97 @@
   translate: 0 24px;
 }
 
+/* ---- Splash on the first page of a visit (components/splash/Splash.tsx)
+   The half sun rises, the rays light up left to right, the wave slides in
+   and the name appears; then the rays keep glowing softly until the page is
+   ready and the whole screen fades away. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 60% at 50% 45%, var(--color-navy-800) 0%, transparent 70%),
+    var(--color-navy-900);
+  color: var(--color-gold-200);
+  transition:
+    opacity 600ms ease,
+    visibility 0s linear 600ms;
+}
+
+.splash[data-state="out"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash[data-state="off"] {
+  display: none;
+}
+
+.splash-logo {
+  width: min(70vw, 22rem);
+  height: auto;
+  overflow: visible;
+}
+
+.splash-sun {
+  animation: splash-sun 900ms var(--motion-ease) both;
+}
+
+/* Rays grow out of the sun's centre, then glow while the page loads. */
+.splash-ray {
+  transform-origin: 254px 224px;
+  animation:
+    splash-ray 650ms var(--motion-ease) both,
+    splash-glow 1.6s ease-in-out infinite;
+  animation-delay:
+    calc(300ms + var(--i, 0) * 90ms),
+    calc(1100ms + var(--i, 0) * 120ms);
+}
+
+.splash-wave {
+  animation: splash-wave 1000ms var(--motion-ease) 200ms both;
+}
+
+.splash-word {
+  animation: splash-word 900ms var(--motion-ease) 500ms both;
+}
+
+@keyframes splash-sun {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes splash-ray {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes splash-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes splash-wave {
+  from {
+    opacity: 0;
+    translate: -60px 0;
+  }
+}
+
+@keyframes splash-word {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 /* ---- Hover ------------------------------------------------------------ */
 @media (hover: hover) {
   .btn:hover {
@@ -237,5 +328,12 @@
   .btn:hover,
   .card-link:hover {
     translate: none;
+  }
+
+  .splash-sun,
+  .splash-ray,
+  .splash-wave,
+  .splash-word {
+    animation: none;
   }
 }

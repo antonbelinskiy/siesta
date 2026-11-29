@@ -10,8 +10,11 @@ export const ITTOUR_SHOWCASE_ID = "880517D65G3591410N805520";
 export const ITTOUR_SHOWCASE_HOT_PRICE = "110"; // "Hot Price v3"
 export const ITTOUR_SHOWCASE_EXCURSIONS = "108"; // "Екскурсійні тури v2"
 
-// The "Мін. ціни v3" showcase is wired up (components/ittour/MinPrices.tsx)
-// but IT-Tour's API answers "Service is not activated" (error 105) for this
-// agency, so the module renders empty. Its tab stays hidden until the service
-// is activated on IT-Tour's side; then set this to true.
+// "Мін. ціни v3" (components/ittour/MinPrices.tsx) has its own token.
+export const ITTOUR_MIN_PRICES_TOKEN = "611545D6743G28575N19577";
+
+// IT-Tour's API answers "Service is not activated" (403, error 105) for this
+// token as well as for the showcase id above, so the module renders empty.
+// The "Мінімальні ціни" tab on /tours stays hidden until IT-Tour activates
+// the service for the agency; then set this to true.
 export const ITTOUR_MIN_PRICES_ACTIVE = false;

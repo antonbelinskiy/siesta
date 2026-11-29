@@ -1,6 +1,6 @@
 "use client";
 
-import { ITTOUR_SHOWCASE_ID } from "@/config/ittour";
+import { ITTOUR_MIN_PRICES_TOKEN } from "@/config/ittour";
 import { IttourSlot } from "./IttourSlot";
 import type { ModuleScript } from "./useIttourModule";
 
@@ -9,9 +9,8 @@ const HOST_ID = "itTourPriceWidgetWrapper";
 
 const SCRIPT: ModuleScript = {
   id: "itTourPriceWidgetScript",
-  src: `https://www.ittour.com.ua/classes/handlers/ittour_external_modules/ittour_modules/min_price_v3/min_price/js/widget.js?token=${ITTOUR_SHOWCASE_ID}`,
-  // Same settings as the embed code from the cabinet, except `lang`: the
-  // cabinet's code says "ru", the site is Ukrainian ("uk").
+  src: `https://www.ittour.com.ua/classes/handlers/ittour_external_modules/ittour_modules/min_price_v3/min_price/js/widget.js?token=${ITTOUR_MIN_PRICES_TOKEN}`,
+  // Same settings as the embed code from the cabinet.
   attributes: {
     enableBuy: "false",
     priceButton: "true",

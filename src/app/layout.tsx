@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Splash } from "@/components/splash/Splash";
 import { site } from "@/config/site";
 import { headerNav } from "@/content/headerNav";
 import { JsonLd, travelAgencyJsonLd, webSiteJsonLd } from "./_seo/JsonLd";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${text.variable} ${label.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <Splash />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-button focus:bg-gold-500 focus:px-5 focus:py-3 focus:font-bold focus:text-navy-900"
