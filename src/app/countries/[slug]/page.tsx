@@ -7,6 +7,7 @@ import { CountryGallery } from "@/components/countries/CountryGallery";
 import { CountryHero } from "@/components/countries/CountryHero";
 import { countries, getCountry } from "@/content/countries";
 import { pageMetadata } from "../../_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -70,7 +71,7 @@ export default async function CountryPage({ params }: Props) {
   const others = countries.filter((other) => other.slug !== country.slug);
 
   return (
-    <>
+    <PageTransition>
       <CountryHero country={country} />
 
       <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
@@ -183,6 +184,6 @@ export default async function CountryPage({ params }: Props) {
       </section>
 
       <CtaBand />
-    </>
+    </PageTransition>
   );
 }

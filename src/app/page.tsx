@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { CountryCard } from "@/components/countries/CountryCard";
-import { HotTours } from "@/components/ittour/HotTours";
+import { TourShowcases } from "@/components/ittour/TourShowcases";
 import { TourSearch } from "@/components/ittour/TourSearch";
 import { site } from "@/config/site";
 import { countries } from "@/content/countries";
 import { pageMetadata } from "./_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata = pageMetadata({
   title: "Туристична агенція «Сієста», Хмельницький — тури онлайн",
@@ -15,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <section className="relative isolate overflow-hidden bg-navy-800 text-cream-50">
         <div
           aria-hidden
@@ -81,9 +82,9 @@ export default function Home() {
           id="hot-title"
           className="mb-8 mt-3 font-display text-4xl font-semibold text-navy-800"
         >
-          Гарячі тури
+          Добірки турів
         </h2>
-        <HotTours />
+        <TourShowcases />
       </section>
 
       <section aria-labelledby="countries-title" className="bg-cream-100">
@@ -120,6 +121,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

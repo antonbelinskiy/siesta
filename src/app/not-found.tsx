@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Сторінку не знайдено",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
+    <PageTransition>
       <PageHero
         eyebrow="Помилка 404"
         title="Сторінку не знайдено"
@@ -30,6 +31,6 @@ export default function NotFound() {
           </Link>
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 const PATH = "/about";
 
@@ -48,7 +49,7 @@ const services = [
 
 export default function AboutPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={breadcrumbJsonLd("Про нас", PATH)} />
       <PageHero
         eyebrow="Про нас"
@@ -119,6 +120,6 @@ export default function AboutPage() {
       </section>
 
       <CtaBand />
-    </>
+    </PageTransition>
   );
 }

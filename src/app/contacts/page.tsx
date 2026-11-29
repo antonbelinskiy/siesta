@@ -2,6 +2,7 @@ import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 const PATH = "/contacts";
 
@@ -24,7 +25,7 @@ const link =
 
 export default function ContactsPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={breadcrumbJsonLd("Контакти", PATH)} />
       <PageHero
         eyebrow="Контакти"
@@ -96,6 +97,6 @@ export default function ContactsPage() {
           />
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

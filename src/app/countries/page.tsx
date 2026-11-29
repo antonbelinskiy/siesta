@@ -4,6 +4,7 @@ import { CountryCard } from "@/components/countries/CountryCard";
 import { countries } from "@/content/countries";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 const PATH = "/countries";
 
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 
 export default function CountriesPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={breadcrumbJsonLd("Напрямки", PATH)} />
       <PageHero
         eyebrow="Напрямки"
@@ -37,6 +38,6 @@ export default function CountriesPage() {
       </section>
 
       <CtaBand />
-    </>
+    </PageTransition>
   );
 }

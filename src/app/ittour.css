@@ -28,7 +28,8 @@
   background-color: var(--color-gold-400) !important;
 }
 
-/* Hot tours showcase */
+/* Hot tours showcase. The excursion showcase is styled inside its own page,
+   app/embed/excursions/route.ts. */
 
 /* The page has its own heading; the module's title is set in the cabinet. */
 #showcase_hotprice_v3_showcase_module .itt_hs_name {

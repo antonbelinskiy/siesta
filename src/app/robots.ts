@@ -3,7 +3,8 @@ import { site } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // /embed/ holds bare pages shown in iframes, not pages of their own.
+    rules: { userAgent: "*", allow: "/", disallow: "/embed/" },
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

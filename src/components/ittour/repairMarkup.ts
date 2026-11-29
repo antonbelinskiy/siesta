@@ -18,12 +18,14 @@
  * repair runs again after every change inside the modules.
  */
 
-// The two module hosts, plus the pop-ups the modules append to <body>.
+// The module hosts, plus the pop-ups the modules append to <body>.
 const ROOTS = [
   "#itTourWidgetWrapper",
-  "#showcase_hotprice_v3_showcase_module",
   "#itTourWidgetPopup",
+  "#showcase_hotprice_v3_showcase_module",
   "#ittHSinfo",
+  "#itTourPriceWidgetWrapper",
+  "#itTourPriceWidgetPopup",
 ];
 
 const NOT_A_LINK = /^(#|javascript:)/i;

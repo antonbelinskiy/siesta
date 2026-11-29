@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
+import { PageTransition } from "@/components/PageTransition";
 
 const PATH = "/reviews";
 
@@ -25,7 +26,7 @@ const reviews = [
 
 export default function ReviewsPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={breadcrumbJsonLd("Відгуки", PATH)} />
       <PageHero
         eyebrow="Відгуки"
@@ -74,6 +75,6 @@ export default function ReviewsPage() {
       </section>
 
       <CtaBand />
-    </>
+    </PageTransition>
   );
 }

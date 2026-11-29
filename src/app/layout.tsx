@@ -7,6 +7,7 @@ import {
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/config/site";
+import { headerNav } from "@/content/headerNav";
 import { JsonLd, travelAgencyJsonLd, webSiteJsonLd } from "./_seo/JsonLd";
 import "./globals.css";
 import "./ittour.css";
@@ -58,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Перейти до вмісту
         </a>
-        <SiteHeader />
+        <SiteHeader nav={headerNav} />
         <main id="content" className="flex-1">
           {children}
         </main>

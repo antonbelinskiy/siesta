@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoHorizontal } from "@/components/Logo";
-import { nav, site } from "@/config/site";
+import { MobileNavDropdown, NavDropdown } from "@/components/NavDropdown";
+import { type NavItem, site } from "@/config/site";
 
 const MENU_ID = "site-menu";
 const [mainPhone] = site.phones;
@@ -17,7 +18,7 @@ function isActive(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteHeader() {
+export function SiteHeader({ nav }: { nav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -33,7 +34,10 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 text-cream-50 backdrop-blur">
+    <header
+      // Named so page transitions animate the content under it, not the header.
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 text-cream-50 backdrop-blur">
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
@@ -50,6 +54,16 @@ export function SiteHeader() {
           <ul className="flex items-center gap-7 font-label text-sm font-semibold">
             {nav.map((item) => {
               const active = isActive(item.href, pathname);
+              if (item.children) {
+                return (
+                  <NavDropdown
+                    key={item.href}
+                    item={item}
+                    active={active}
+                    pathname={pathname}
+                  />
+                );
+              }
               return (
                 <li key={item.href}>
                   <Link
@@ -114,6 +128,17 @@ export function SiteHeader() {
         <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
           {nav.map((item) => {
             const active = isActive(item.href, pathname);
+            if (item.children) {
+              return (
+                <MobileNavDropdown
+                  key={item.href}
+                  item={item}
+                  active={active}
+                  pathname={pathname}
+                  onNavigate={close}
+                />
+              );
+            }
             return (
               <li key={item.href}>
                 <Link

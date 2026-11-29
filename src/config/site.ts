@@ -21,11 +21,18 @@ export const site = {
   facebookReviews: "https://www.facebook.com/siestakhm/reviews",
 } as const;
 
-export const nav = [
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Sub-items shown as a dropdown in the header. */
+  children?: { label: string; href: string }[];
+};
+
+export const nav: NavItem[] = [
   { label: "Пошук турів", href: "/#search" },
   { label: "Гарячі тури", href: "/#hot" },
   { label: "Напрямки", href: "/countries" },
   { label: "Про нас", href: "/about" },
   { label: "Відгуки", href: "/reviews" },
   { label: "Контакти", href: "/contacts" },
-] as const;
+];

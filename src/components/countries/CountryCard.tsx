@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import type { Country } from "@/content/countries";
 
@@ -20,15 +21,23 @@ export function CountryCard({
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden focus-within:ring-2 focus-within:ring-navy-500">
       <div className="relative aspect-[4/3] overflow-hidden bg-navy-100">
-        <Image
-          src={country.hero.src}
-          alt={country.hero.alt}
-          fill
-          loading={eager ? "eager" : "lazy"}
-          fetchPriority={eager ? "high" : "auto"}
-          sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
+        {/* Same name as the photo on the country page: on navigation the
+            picture grows from the card into the page header. */}
+        <ViewTransition
+          name={`country-photo-${country.slug}`}
+          share="photo-morph"
+          default="none"
+        >
+          <Image
+            src={country.hero.src}
+            alt={country.hero.alt}
+            fill
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
+            sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </ViewTransition>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <Heading className="font-display text-3xl font-semibold text-navy-800">

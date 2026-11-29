@@ -1,18 +1,26 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import type { Country } from "@/content/countries";
 
 /** Full-width photo header of a country page. */
 export function CountryHero({ country }: { country: Country }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-900 text-cream-50">
-      <Image
-        src={country.hero.src}
-        alt={country.hero.alt}
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
+      {/* Pairs with the photo on the country card, see CountryCard.tsx. */}
+      <ViewTransition
+        name={`country-photo-${country.slug}`}
+        share="photo-morph"
+        default="none"
+      >
+        <Image
+          src={country.hero.src}
+          alt={country.hero.alt}
+          fill
+          preload
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+      </ViewTransition>
       {/* Darkens the photo where the text sits so it stays readable. */}
       <div
         aria-hidden
