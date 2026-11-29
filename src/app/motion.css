@@ -109,9 +109,12 @@
     visibility 0s;
 }
 
-/* Burger lines fold into a cross. */
+/* Burger lines fold into a cross. Each line turns around its own middle
+   (the rotation happens before the shift), and the shift then brings the
+   outer two to the centre line. */
 .burger-line {
-  transform-origin: 12px 12px;
+  transform-box: fill-box;
+  transform-origin: center;
   transition:
     rotate 300ms var(--motion-ease),
     translate 300ms var(--motion-ease),
