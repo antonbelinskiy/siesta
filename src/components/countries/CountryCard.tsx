@@ -19,15 +19,19 @@ export function CountryCard({
   as: Heading = "h2",
 }: Props) {
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden focus-within:ring-2 focus-within:ring-navy-500">
-      <div className="relative aspect-[4/3] overflow-hidden bg-navy-100">
-        {/* Same name as the photo on the country page: on navigation the
-            picture grows from the card into the page header. */}
-        <ViewTransition
-          name={`country-photo-${country.slug}`}
-          share="photo-morph"
-          default="none"
-        >
+    <article className="card card-link group relative flex h-full flex-col overflow-hidden focus-within:ring-2 focus-within:ring-navy-500">
+      {/* Same name as the photo on the country page: on navigation the
+          picture grows from the card into the page header. The name sits on
+          the frame, not on the image: a named element is animated without
+          its ancestors' clipping, so the image itself, enlarged on hover,
+          would jump out of the card. The frame rounds its own top corners
+          for the same reason. */}
+      <ViewTransition
+        name={`country-photo-${country.slug}`}
+        share="photo-morph"
+        default="none"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden rounded-t-card bg-navy-100">
           <Image
             src={country.hero.src}
             alt={country.hero.alt}
@@ -37,8 +41,8 @@ export function CountryCard({
             sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
-        </ViewTransition>
-      </div>
+        </div>
+      </ViewTransition>
       <div className="flex flex-1 flex-col p-6">
         <Heading className="font-display text-3xl font-semibold text-navy-800">
           {/* The ::after layer stretches the link over the whole card. */}

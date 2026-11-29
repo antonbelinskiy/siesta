@@ -145,14 +145,20 @@ body {
   }
 }
 
-/* Page transitions (components/PageTransition.tsx): the old page fades out,
-   the new one fades in and rises. */
+/* Page transitions (components/PageTransition.tsx). The new page fades in
+   over the old one, which stays solid underneath and only goes once it is
+   covered. Fading both at once let the cream background show through both
+   halfway, so the navy page headers washed out to grey. */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 ::view-transition-old(.page-exit) {
-  animation: 160ms ease-in both page-fade-out;
+  animation: 100ms linear 220ms both page-fade-out;
 }
 
 ::view-transition-new(.page-enter) {
-  animation: 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both page-rise;
+  animation: 320ms var(--ease-out-expo) both page-rise;
 }
 
 @keyframes page-fade-out {
@@ -164,7 +170,7 @@ body {
 @keyframes page-rise {
   from {
     opacity: 0;
-    translate: 0 20px;
+    translate: 0 12px;
   }
 }
 
@@ -184,8 +190,22 @@ body {
 
 /* A country's photo growing from its card into the page header. */
 ::view-transition-group(.photo-morph) {
-  animation-duration: 450ms;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+  /* Above the pages, below the header. Left to the browser it flew under
+     the new page, hidden by its navy header. */
+  z-index: 50;
+}
+
+/* The card photo is 4:3 and the header photo is wide. By default each
+   snapshot keeps its own proportions and hangs out of the moving frame;
+   this makes both fill the frame and crop instead. Snapshots do not clip
+   by default, so without `overflow: clip` the cropped part stays visible. */
+::view-transition-old(.photo-morph),
+::view-transition-new(.photo-morph) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {

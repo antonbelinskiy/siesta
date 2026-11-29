@@ -11,7 +11,9 @@ import { type ReactNode, ViewTransition } from "react";
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <ViewTransition enter="page-enter" exit="page-exit" default="none">
-      <div>{children}</div>
+      {/* Own background: the new page is drawn over the old one, and a
+          transparent page would let the old one show through. */}
+      <div className="bg-cream-50">{children}</div>
     </ViewTransition>
   );
 }

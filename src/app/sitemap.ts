@@ -5,6 +5,7 @@ import { countries } from "@/content/countries";
 // Add every new public page here.
 const pages = [
   { path: "", priority: 1, changeFrequency: "daily" },
+  { path: "/tours", priority: 0.9, changeFrequency: "daily" },
   { path: "/countries", priority: 0.8, changeFrequency: "monthly" },
   ...countries.map(({ slug }) => ({
     path: `/countries/${slug}`,

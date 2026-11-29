@@ -1,0 +1,241 @@
+/* Small interface motion: menus, scroll reveal, hover. Page transitions live
+   in globals.css. Everything here is quick and quiet, and switches off for
+   people who ask their system for less motion (end of file). */
+
+:root {
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Desktop dropdown (components/NavDropdown.tsx) -------------------
+   The panel stays in the DOM and is hidden with `visibility`, so it can fade
+   out as well as in. A hidden panel cannot be focused or clicked. */
+.nav-panel {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 140ms ease-in,
+    translate 140ms ease-in,
+    visibility 0s linear 140ms;
+}
+
+.nav-panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 220ms var(--motion-ease),
+    translate 220ms var(--motion-ease),
+    visibility 0s;
+}
+
+/* ---- Header links: a gold line grows under the hovered or current one -- */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-gold-500);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 260ms var(--motion-ease);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after,
+.nav-link[data-active="true"]::after {
+  scale: 1 1;
+}
+
+/* ---- Mobile menu (components/SiteHeader.tsx) -------------------------- */
+.menu-sheet {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 160ms ease-in,
+    translate 160ms ease-in,
+    visibility 0s linear 160ms;
+}
+
+.menu-sheet[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 260ms var(--motion-ease),
+    translate 260ms var(--motion-ease),
+    visibility 0s;
+}
+
+/* The rows follow one another in; --i is each row's position. */
+.menu-item {
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 160ms ease-in,
+    translate 160ms ease-in;
+}
+
+.menu-sheet[data-open="true"] .menu-item {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 360ms var(--motion-ease),
+    translate 360ms var(--motion-ease);
+  transition-delay: calc(40ms + var(--i, 0) * 35ms);
+}
+
+/* Dims the page under the open menu. */
+.menu-backdrop {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-in,
+    visibility 0s linear 200ms;
+}
+
+.menu-backdrop[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 260ms ease-out,
+    visibility 0s;
+}
+
+/* Burger lines fold into a cross. */
+.burger-line {
+  transform-origin: 12px 12px;
+  transition:
+    rotate 300ms var(--motion-ease),
+    translate 300ms var(--motion-ease),
+    opacity 200ms ease;
+}
+
+[aria-expanded="true"] > svg > .burger-line:nth-child(1) {
+  translate: 0 5px;
+  rotate: 45deg;
+}
+
+[aria-expanded="true"] > svg > .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+[aria-expanded="true"] > svg > .burger-line:nth-child(3) {
+  translate: 0 -5px;
+  rotate: -45deg;
+}
+
+/* Sub-list that opens inside the mobile menu ("Напрямки"). The 0fr → 1fr
+   grid row animates its height without measuring it. */
+.disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 220ms ease-in,
+    visibility 0s linear 220ms;
+}
+
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 320ms var(--motion-ease),
+    visibility 0s;
+}
+
+.disclosure > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ---- Scroll reveal (components/Reveal.tsx) ----------------------------
+   Only blocks that start below the first screen are hidden, and only once
+   the script has run: without it everything stays visible. */
+[data-reveal] {
+  transition:
+    opacity 700ms var(--motion-ease),
+    translate 700ms var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+/* ---- Hover ------------------------------------------------------------ */
+@media (hover: hover) {
+  .btn:hover {
+    translate: 0 -1px;
+  }
+
+  .btn:active {
+    translate: 0 0;
+  }
+
+  /* Cards that are links lift a little. */
+  .card-link {
+    transition:
+      translate 300ms var(--motion-ease),
+      box-shadow 300ms var(--motion-ease);
+  }
+
+  .card-link:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+/* ---- Header gains a shadow once the page scrolls ----------------------- */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+
+  @keyframes header-lift {
+    to {
+      box-shadow: 0 10px 30px rgb(6 31 61 / 0.22);
+    }
+  }
+}
+
+/* ---- Less motion ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-panel[data-open="true"],
+  .menu-sheet,
+  .menu-sheet[data-open="true"],
+  .menu-item,
+  .menu-sheet[data-open="true"] .menu-item,
+  .menu-backdrop,
+  .menu-backdrop[data-open="true"],
+  .burger-line,
+  .disclosure,
+  .disclosure[data-open="true"],
+  .nav-link::after,
+  [data-reveal],
+  .card-link {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+
+  .nav-panel,
+  .menu-sheet,
+  .menu-item {
+    translate: none !important;
+  }
+  .btn:hover,
+  .card-link:hover {
+    translate: none;
+  }
+}

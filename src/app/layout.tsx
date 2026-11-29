@@ -11,6 +11,7 @@ import { headerNav } from "@/content/headerNav";
 import { JsonLd, travelAgencyJsonLd, webSiteJsonLd } from "./_seo/JsonLd";
 import "./globals.css";
 import "./ittour.css";
+import "./motion.css";
 
 // Brand fonts, see brand/brandbook.html. The variables are picked up by the
 // font theme in globals.css.
@@ -50,6 +51,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="uk"
+      // globals.css scrolls smoothly for in-page anchors. This attribute
+      // makes Next jump to the top instantly on page changes instead: a
+      // smooth scroll there runs after the page transition and drags the
+      // new page up for a second.
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${text.variable} ${label.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">

@@ -30,7 +30,7 @@ export type NavItem = {
 
 export const nav: NavItem[] = [
   { label: "Пошук турів", href: "/#search" },
-  { label: "Гарячі тури", href: "/#hot" },
+  { label: "Гарячі тури", href: "/tours" },
   { label: "Напрямки", href: "/countries" },
   { label: "Про нас", href: "/about" },
   { label: "Відгуки", href: "/reviews" },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { LogoHorizontal } from "@/components/Logo";
 import { MobileNavDropdown, NavDropdown } from "@/components/NavDropdown";
 import { type NavItem, site } from "@/config/site";
@@ -37,8 +37,8 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
     <header
       // Named so page transitions animate the content under it, not the header.
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 text-cream-50 backdrop-blur">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      className="site-header sticky top-0 z-40 border-b border-white/10 bg-navy-900/95 text-cream-50 backdrop-blur">
+      <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
           onClick={close}
@@ -69,10 +69,9 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`border-b-2 py-2 transition-colors hover:text-gold-300 ${focusRing} ${
-                      active
-                        ? "border-gold-500 text-gold-300"
-                        : "border-transparent"
+                    data-active={active}
+                    className={`nav-link block py-2 transition-colors hover:text-gold-300 ${focusRing} ${
+                      active ? "text-gold-300" : ""
                     }`}
                   >
                     {item.label}
@@ -100,6 +99,8 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
             <span className="sr-only">
               {open ? "Закрити меню" : "Відкрити меню"}
             </span>
+            {/* Three lines that fold into a cross, see .burger-line in
+                motion.css. */}
             <svg
               aria-hidden
               viewBox="0 0 24 24"
@@ -109,24 +110,35 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
               strokeWidth="2"
               strokeLinecap="round"
             >
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
+              <path className="burger-line" d="M4 7h16" />
+              <path className="burger-line" d="M4 12h16" />
+              <path className="burger-line" d="M4 17h16" />
             </svg>
           </button>
         </div>
       </div>
 
+      {/* Dims the page under the open menu; a tap on it closes the menu.
+          Not `fixed`: the header's backdrop blur would pin it to the header
+          box. */}
+      <div
+        aria-hidden
+        data-open={open}
+        onClick={close}
+        className="menu-backdrop absolute inset-x-0 top-full h-dvh bg-navy-950/45 lg:hidden"
+      />
+
+      {/* Opens over the page instead of pushing it down. Closed, it is
+          hidden with `visibility`, which also keeps it out of the tab order
+          and away from screen readers. */}
       <nav
         id={MENU_ID}
         aria-label="Мобільне меню"
-        hidden={!open}
-        className="border-t border-white/10 bg-navy-900 lg:hidden"
+        data-open={open}
+        className="menu-sheet absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-navy-900 shadow-panel lg:hidden"
       >
         <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
-          {nav.map((item) => {
+          {nav.map((item, index) => {
             const active = isActive(item.href, pathname);
             if (item.children) {
               return (
@@ -136,11 +148,16 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
                   active={active}
                   pathname={pathname}
                   onNavigate={close}
+                  index={index}
                 />
               );
             }
             return (
-              <li key={item.href}>
+              <li
+                key={item.href}
+                className="menu-item"
+                style={{ "--i": index } as CSSProperties}
+              >
                 <Link
                   href={item.href}
                   onClick={close}
@@ -154,7 +171,10 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
               </li>
             );
           })}
-          <li className="mt-2 border-t border-white/10 pt-4 pb-2 sm:hidden">
+          <li
+            className="menu-item mt-2 border-t border-white/10 pt-4 pb-2 sm:hidden"
+            style={{ "--i": nav.length } as CSSProperties}
+          >
             <a
               href={mainPhone.href}
               className={`block text-lg font-semibold text-gold-300 ${focusRing}`}

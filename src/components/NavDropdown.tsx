@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import type { NavItem } from "@/config/site";
 
 const focusRing =
@@ -12,7 +18,7 @@ function Chevron({ open }: { open: boolean }) {
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      className={`size-4 motion-safe:transition-transform ${open ? "rotate-180" : ""}`}
+      className={`size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "rotate-180" : ""}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -30,9 +36,12 @@ type Props = {
   pathname: string;
   /** Called after a link inside is clicked (mobile closes the whole menu). */
   onNavigate?: () => void;
+  /** Row position in the mobile menu, for the staggered entrance. */
+  index?: number;
 };
 
-/** Desktop: button + panel. */
+/** Desktop: button + panel. The panel fades in and out, see .nav-panel in
+    motion.css. */
 export function NavDropdown({ item, active, pathname }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLLIElement>(null);
@@ -80,6 +89,7 @@ export function NavDropdown({ item, active, pathname }: Props) {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
+        data-active={active}
         onClick={() => {
           // A click right after hover-opening should keep the panel open.
           if (openedByHover.current) {
@@ -89,8 +99,8 @@ export function NavDropdown({ item, active, pathname }: Props) {
           }
           setOpen((value) => !value);
         }}
-        className={`inline-flex items-center gap-1 border-b-2 py-2 transition-colors hover:text-gold-300 ${focusRing} ${
-          active ? "border-gold-500 text-gold-300" : "border-transparent"
+        className={`nav-link inline-flex items-center gap-1 py-2 transition-colors hover:text-gold-300 ${focusRing} ${
+          active ? "text-gold-300" : ""
         }`}
       >
         {item.label}
@@ -99,8 +109,8 @@ export function NavDropdown({ item, active, pathname }: Props) {
       {/* pt-2 keeps the hover area continuous between button and panel */}
       <div
         id={panelId}
-        hidden={!open}
-        className="absolute left-0 top-full z-50 pt-2"
+        data-open={open}
+        className="nav-panel absolute left-0 top-full z-50 pt-2"
       >
         <ul className="min-w-56 rounded-card border border-gold-200/30 bg-navy-900 p-2 shadow-panel">
           {item.children?.map((child) => {
@@ -111,7 +121,7 @@ export function NavDropdown({ item, active, pathname }: Props) {
                   href={child.href}
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-button px-3 py-2 hover:text-gold-300 ${focusRing} ${
+                  className={`block rounded-button px-3 py-2 transition-colors hover:bg-white/5 hover:text-gold-300 ${focusRing} ${
                     current ? "text-gold-300" : ""
                   }`}
                 >
@@ -132,12 +142,13 @@ export function MobileNavDropdown({
   active,
   pathname,
   onNavigate,
+  index = 0,
 }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
-    <li>
+    <li className="menu-item" style={{ "--i": index } as CSSProperties}>
       <button
         type="button"
         aria-expanded={open}
@@ -150,22 +161,27 @@ export function MobileNavDropdown({
         {item.label}
         <Chevron open={open} />
       </button>
-      <ul id={panelId} hidden={!open} className="pb-2 pl-4">
-        {item.children?.map((child) => (
-          <li key={child.href}>
-            <Link
-              href={child.href}
-              aria-current={pathname === child.href ? "page" : undefined}
-              onClick={onNavigate}
-              className={`block py-2.5 text-base ${focusRing} ${
-                pathname === child.href ? "text-gold-300" : ""
-              }`}
-            >
-              {child.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {/* Grows open instead of appearing at once, see .disclosure. */}
+      <div id={panelId} data-open={open} className="disclosure">
+        <div>
+          <ul className="border-l border-gold-200/20 pb-2 pl-4">
+            {item.children?.map((child) => (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  aria-current={pathname === child.href ? "page" : undefined}
+                  onClick={onNavigate}
+                  className={`block py-2.5 text-base ${focusRing} ${
+                    pathname === child.href ? "text-gold-300" : ""
+                  }`}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </li>
   );
 }

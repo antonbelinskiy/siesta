@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { Reveal } from "@/components/Reveal";
 
 const [mainPhone] = site.phones;
 
@@ -7,7 +8,7 @@ const [mainPhone] = site.phones;
 export function CtaBand() {
   return (
     <section className="bg-cream-100">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="font-display text-4xl font-semibold text-navy-800">
             Плануєте відпустку?
@@ -31,7 +32,7 @@ export function CtaBand() {
             {mainPhone.label}
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

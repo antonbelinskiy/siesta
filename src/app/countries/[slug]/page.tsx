@@ -8,6 +8,7 @@ import { CountryHero } from "@/components/countries/CountryHero";
 import { countries, getCountry } from "@/content/countries";
 import { pageMetadata } from "../../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
+import { Reveal } from "@/components/Reveal";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -110,13 +111,20 @@ export default async function CountryPage({ params }: Props) {
         aria-labelledby="facts-title"
         className="mx-auto max-w-6xl px-5 pb-16 sm:px-8"
       >
-        <p className="eyebrow text-gold-700">Цікаві факти</p>
-        <h2 id="facts-title" className={sectionTitle}>
-          Що варто знати про {country.nameAbout}
-        </h2>
+        <Reveal>
+          <p className="eyebrow text-gold-700">Цікаві факти</p>
+          <h2 id="facts-title" className={sectionTitle}>
+            Що варто знати про {country.nameAbout}
+          </h2>
+        </Reveal>
         <ol className="mt-8 grid gap-6 md:grid-cols-2">
           {country.facts.map((fact, index) => (
-            <li key={fact} className="card flex gap-5 p-6">
+            <Reveal
+              as="li"
+              key={fact}
+              delay={(index % 2) * 80}
+              className="card flex gap-5 p-6"
+            >
               <span
                 aria-hidden
                 className="font-display text-4xl font-semibold leading-none text-gold-700"
@@ -124,28 +132,32 @@ export default async function CountryPage({ params }: Props) {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p className="text-slate-700">{fact}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>
 
       <section aria-labelledby="strengths-title" className="bg-cream-100">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-          <p className="eyebrow text-gold-700">Сильні сторони</p>
-          <h2 id="strengths-title" className={sectionTitle}>
-            Чим хороший відпочинок {country.nameIn}
-          </h2>
+          <Reveal>
+            <p className="eyebrow text-gold-700">Сильні сторони</p>
+            <h2 id="strengths-title" className={sectionTitle}>
+              Чим хороший відпочинок {country.nameIn}
+            </h2>
+          </Reveal>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {country.strengths.map((strength) => (
-              <li
+            {country.strengths.map((strength, index) => (
+              <Reveal
+                as="li"
                 key={strength.title}
+                delay={(index % 3) * 80}
                 className="card border-t-4 border-gold-500 p-7"
               >
                 <h3 className="font-display text-2xl font-semibold text-navy-800">
                   {strength.title}
                 </h3>
                 <p className="mt-3 text-slate-600">{strength.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -155,11 +167,15 @@ export default async function CountryPage({ params }: Props) {
         aria-labelledby="gallery-title"
         className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
       >
-        <p className="eyebrow text-gold-700">Фото</p>
-        <h2 id="gallery-title" className={`${sectionTitle} mb-8`}>
-          {country.name} у фото
-        </h2>
-        <CountryGallery country={country} />
+        <Reveal>
+          <p className="eyebrow text-gold-700">Фото</p>
+          <h2 id="gallery-title" className={`${sectionTitle} mb-8`}>
+            {country.name} у фото
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <CountryGallery country={country} />
+        </Reveal>
       </section>
 
       <section

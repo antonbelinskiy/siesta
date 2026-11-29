@@ -5,6 +5,7 @@ import { countries } from "@/content/countries";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
+import { Reveal } from "@/components/Reveal";
 
 const PATH = "/countries";
 
@@ -28,11 +29,11 @@ export default function CountriesPage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {countries.map((country, index) => (
-            <li key={country.slug}>
+            <Reveal as="li" key={country.slug} delay={(index % 4) * 80}>
               {/* The first row is on screen at once on desktop; on a phone
                   only the first card is, and one extra photo is cheap. */}
               <CountryCard country={country} eager={index < 2} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>

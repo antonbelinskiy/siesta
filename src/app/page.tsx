@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CountryCard } from "@/components/countries/CountryCard";
-import { TourShowcases } from "@/components/ittour/TourShowcases";
+import { HotToursTeaser } from "@/components/HotToursTeaser";
 import { TourSearch } from "@/components/ittour/TourSearch";
 import { site } from "@/config/site";
 import { countries } from "@/content/countries";
 import { pageMetadata } from "./_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata = pageMetadata({
   title: "Туристична агенція «Сієста», Хмельницький — тури онлайн",
@@ -44,12 +45,9 @@ export default function Home() {
             >
               Підібрати тур
             </a>
-            <a
-              href="#hot"
-              className="btn btn-ghost"
-            >
+            <Link href="/tours" className="btn btn-ghost">
               Гарячі тури
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -70,26 +68,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="hot"
-        aria-labelledby="hot-title"
-        className="mx-auto max-w-6xl scroll-mt-24 px-3 py-20 sm:px-8"
-      >
-        <p className="eyebrow text-gold-700">
-          Найкращі ціни зараз
-        </p>
-        <h2
-          id="hot-title"
-          className="mb-8 mt-3 font-display text-4xl font-semibold text-navy-800"
-        >
-          Добірки турів
-        </h2>
-        <TourShowcases />
-      </section>
+      <HotToursTeaser />
 
       <section aria-labelledby="countries-title" className="bg-cream-100">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="eyebrow text-gold-700">Куди поїхати</p>
               <h2
@@ -106,17 +89,19 @@ export default function Home() {
             <Link href="/countries" className="btn btn-outline">
               Усі напрямки
             </Link>
-          </div>
+          </Reveal>
 
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {countries.map((country, index) => (
               // A phone shows the first four; the rest are one tap away.
-              <li
+              <Reveal
+                as="li"
                 key={country.slug}
+                delay={(index % 4) * 80}
                 className={index >= 4 ? "hidden sm:block" : undefined}
               >
                 <CountryCard country={country} as="h3" />
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
+import { Reveal } from "@/components/Reveal";
 
 const PATH = "/about";
 
@@ -59,20 +60,21 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <dl className="grid gap-6 sm:grid-cols-3">
-          {facts.map((fact) => (
-            <div
+          {facts.map((fact, index) => (
+            <Reveal
               key={fact.label}
+              delay={index * 80}
               className="card flex flex-col p-7"
             >
               <dt className="order-2 mt-2 text-slate-600">{fact.label}</dt>
               <dd className="font-display text-6xl font-semibold text-navy-800">
                 {fact.value}
               </dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_2fr]">
+        <Reveal className="mt-16 grid gap-10 lg:grid-cols-[1fr_2fr]">
           <h2 className="font-display text-4xl font-semibold text-navy-800">
             Хто ми
           </h2>
@@ -88,33 +90,37 @@ export default function AboutPage() {
               цілодобово — до вильоту, під час відпочинку і після повернення.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section
         aria-labelledby="services-title"
         className="mx-auto max-w-6xl px-5 pb-20 sm:px-8"
       >
-        <p className="eyebrow text-gold-700">
-          Послуги
-        </p>
-        <h2
-          id="services-title"
-          className="mt-3 font-display text-4xl font-semibold text-navy-800"
-        >
-          Чим ми можемо допомогти
-        </h2>
+        <Reveal>
+          <p className="eyebrow text-gold-700">
+            Послуги
+          </p>
+          <h2
+            id="services-title"
+            className="mt-3 font-display text-4xl font-semibold text-navy-800"
+          >
+            Чим ми можемо допомогти
+          </h2>
+        </Reveal>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <li
+          {services.map((service, index) => (
+            <Reveal
+              as="li"
               key={service.title}
+              delay={(index % 3) * 80}
               className="card border-t-4 border-gold-500 p-7"
             >
               <h3 className="font-display text-2xl font-semibold text-navy-800">
                 {service.title}
               </h3>
               <p className="mt-3 text-slate-600">{service.text}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>

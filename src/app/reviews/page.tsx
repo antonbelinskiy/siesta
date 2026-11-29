@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
+import { Reveal } from "@/components/Reveal";
 
 const PATH = "/reviews";
 
@@ -37,7 +38,7 @@ export default function ReviewsPage() {
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
         <ul className="space-y-8">
           {reviews.map((review) => (
-            <li key={review.author + review.date}>
+            <Reveal as="li" key={review.author + review.date}>
               <figure className="card border-l-4 border-gold-500 p-7 sm:p-10">
                 <blockquote className="font-display text-2xl leading-snug text-navy-800 sm:text-3xl">
                   <p>«{review.text}»</p>
@@ -52,7 +53,7 @@ export default function ReviewsPage() {
                   {review.source}
                 </figcaption>
               </figure>
-            </li>
+            </Reveal>
           ))}
         </ul>
 
