@@ -11,6 +11,12 @@ export const site = {
   postalCode: "29000",
   address: "вул. Свободи, 18/2, офіс 68, Хмельницький",
   mapQuery: "вулиця Свободи, 18/2, Хмельницький",
+  // Building 18/2 on OpenStreetMap (way 711236293).
+  geo: { latitude: 49.43264, longitude: 26.99619 },
+  founder: {
+    name: "Ірина Белінська",
+    instagram: "https://www.instagram.com/belinskaya_iryna/",
+  },
   email: "siesta.tour@gmail.com",
   phones: [
     { label: "(067) 731-08-28", href: "tel:+380677310828" },

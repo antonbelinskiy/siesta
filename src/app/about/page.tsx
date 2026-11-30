@@ -1,6 +1,7 @@
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
+import { services } from "@/content/services";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
@@ -19,33 +20,6 @@ const facts = [
   { value: String(site.since), label: "рік, з якого ми в туризмі" },
   { value: "24/7", label: "на зв’язку з туристами" },
   { value: "98%", label: "рекомендують нас у Facebook (26 відгуків)" },
-];
-
-const services = [
-  {
-    title: "Пакетні тури",
-    text: "Переліт, готель, трансфер і страховка в одному бронюванні. Шукайте онлайн або довірте підбір нам.",
-  },
-  {
-    title: "Екскурсійні тури",
-    text: "Автобусні та авіатури з готовою програмою і супроводом.",
-  },
-  {
-    title: "Авіа та автобусні чартери",
-    text: "Квитки на чартерні рейси окремо від туру.",
-  },
-  {
-    title: "Туристичне страхування",
-    text: "Оформимо страховий поліс для подорожі за кордон.",
-  },
-  {
-    title: "Раннє бронювання",
-    text: "Допоможемо забронювати відпочинок заздалегідь, поки є вибір готелів і кращі ціни.",
-  },
-  {
-    title: "Онлайн з будь-якого міста",
-    text: "Підберемо та оформимо тур дистанційно — приїжджати до офісу не обов’язково.",
-  },
 ];
 
 export default function AboutPage() {

@@ -14,6 +14,7 @@ const pages = [
   })),
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/reviews", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contacts", priority: 0.8, changeFrequency: "yearly" },
 ] as const;
 

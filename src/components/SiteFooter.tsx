@@ -27,6 +27,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link className={link} href="/faq">
+                Питання та відповіді
+              </Link>
+            </li>
           </ul>
         </nav>
 
