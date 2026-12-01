@@ -82,7 +82,7 @@ export default function Home() {
                 Популярні напрямки
               </h2>
               <p className="mt-3 max-w-xl text-slate-600">
-                Вісім країн, які наші туристи обирають найчастіше: факти,
+                Дев’ять країн, які наші туристи обирають найчастіше: факти,
                 сильні сторони відпочинку та найкращий сезон.
               </p>
             </div>
@@ -91,13 +91,13 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {countries.map((country, index) => (
               // A phone shows the first four; the rest are one tap away.
               <Reveal
                 as="li"
                 key={country.slug}
-                delay={(index % 4) * 80}
+                delay={(index % 3) * 80}
                 className={index >= 4 ? "hidden sm:block" : undefined}
               >
                 <CountryCard country={country} as="h3" />

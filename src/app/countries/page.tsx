@@ -10,9 +10,9 @@ import { Reveal } from "@/components/Reveal";
 const PATH = "/countries";
 
 export const metadata = pageMetadata({
-  title: "Напрямки: 8 країн для відпочинку — «Сієста», Хмельницький",
+  title: "Напрямки: 9 країн для відпочинку — «Сієста», Хмельницький",
   description:
-    "Туреччина, Єгипет, Болгарія, Греція, Мальдіви, Домінікана, Занзібар і Маврикій: цікаві факти, сильні сторони відпочинку та найкращий сезон у кожній країні.",
+    "Туреччина, Єгипет, Болгарія, Греція, Мальдіви, Домінікана, Занзібар, Маврикій і Шрі-Ланка: цікаві факти, сильні сторони відпочинку та найкращий сезон у кожній країні.",
   path: PATH,
 });
 
@@ -22,14 +22,14 @@ export default function CountriesPage() {
       <JsonLd data={breadcrumbJsonLd("Напрямки", PATH)} />
       <PageHero
         eyebrow="Напрямки"
-        title="Вісім країн, які обирають найчастіше"
+        title="Дев’ять країн, які обирають найчастіше"
         lead="Про кожну зібрали найцікавіше: факти, сильні сторони відпочинку та найкращий сезон."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {countries.map((country, index) => (
-            <Reveal as="li" key={country.slug} delay={(index % 4) * 80}>
+            <Reveal as="li" key={country.slug} delay={(index % 3) * 80}>
               {/* The first row is on screen at once on desktop; on a phone
                   only the first card is, and one extra photo is cheap. */}
               <CountryCard country={country} eager={index < 2} />
