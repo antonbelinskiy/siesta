@@ -304,6 +304,72 @@
 }
 
 /* ---- Less motion ------------------------------------------------------- */
+/* ---- Home page slides (components/HeroSlider.tsx) --------------------
+   The leaving slide fades out quickly, the new one rises in a moment later.
+   Backdrops crossfade, and a photo backdrop slowly zooms while it is shown.
+   The gold line in the active dot fills up over the slide's time; when it
+   ends, the slider moves on. */
+.hero-slide {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 350ms ease-in,
+    translate 350ms ease-in,
+    visibility 0s linear 350ms;
+}
+
+.hero-slide[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 700ms var(--motion-ease) 200ms,
+    translate 700ms var(--motion-ease) 200ms,
+    visibility 0s;
+}
+
+.hero-bg {
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.hero-bg[data-active="true"] {
+  opacity: 1;
+}
+
+.hero-bg[data-active="true"] .hero-photo {
+  animation: hero-zoom 12s ease-out forwards;
+}
+
+@keyframes hero-zoom {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.hero-progress {
+  transform-origin: left;
+  scale: 0 1;
+}
+
+.hero-progress[data-running="true"] {
+  animation: hero-progress 8s linear forwards;
+}
+
+.hero-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes hero-progress {
+  to {
+    scale: 1 1;
+  }
+}
+
 /* ---- Gift certificate (components/GiftCertificateTeaser.tsx) ---------
    A band of light glides across the card every few seconds, small gold
    sparkles twinkle, and the card straightens and lifts under the pointer. */
@@ -413,8 +479,26 @@
     animation: none;
   }
 
-  .gift-card {
+  .gift-card,
+  .hero-slide,
+  .hero-slide[data-active="true"],
+  .hero-bg {
     transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+
+  .hero-slide {
+    translate: none !important;
+  }
+
+  /* No zoom, and no running line, so slides only change by hand. */
+  .hero-photo,
+  .hero-progress {
+    animation: none !important;
+  }
+
+  .hero-progress {
+    scale: 1 1;
   }
 
   .gift-card:hover {
