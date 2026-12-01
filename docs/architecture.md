@@ -30,8 +30,8 @@ Vercel previews they may show nothing: that is not a bug in the change. Two show
 
 ## Deploy
 
-- Vercel project `siesta` (team `antonbelinskiys-projects`). Push to `main` → production at `siesta-six.vercel.app`
-  (the domain `siesta.km.ua` is not attached yet).
+- Vercel project `siesta` (team `antonbelinskiys-projects`). Push to `main` → production at `https://siestakhm.com`
+  (also `siesta-six.vercel.app`). The old domain `siesta.km.ua` lapsed and belongs to someone else now.
 - Any other branch → preview at `https://siesta-git-<branch>-antonbelinskiys-projects.vercel.app`.
 - Commits that touch only `bot/`, `docs/` or `CLAUDE.md` skip the Vercel build (`vercel.json` `ignoreCommand`).
 - No environment variables, no database.
