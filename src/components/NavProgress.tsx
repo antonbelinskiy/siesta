@@ -1,47 +1,39 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { NAV_START_EVENT } from "./navProgressEvent";
+import { SunLoader } from "./SunLoader";
 
-// The line creeps towards this point while the page loads, and only runs to
-// the end once the new page is there.
-const CREEP_TO = 0.9;
 // Never stay on screen longer than this, even if something goes wrong.
 const GIVE_UP_MS = 15000;
 
-type Controller = { finish: () => void };
-
 /**
- * Thin gold line at the very top of the screen. It appears the moment a link
- * is clicked, so visitors see that the click worked, creeps forward while the
- * next page loads, and runs to the end when the page arrives. Styles:
- * .nav-progress in motion.css.
+ * Shows at once that a click on a link worked, while the next page loads:
+ * - a gold line at the top runs forward straight away and slows down;
+ * - the current page fades under a light veil, and if the wait gets long,
+ *   the sun loader appears in the middle;
+ * - when the new page is there, the line runs to the end and fades out.
+ * Styles: .nav-progress and .nav-veil in motion.css.
  *
- * Driven straight on the DOM, not through React state: it has to react
- * before React gets round to the navigation.
+ * Driven straight on the DOM, not through React state: it has to show before
+ * React gets round to the navigation. The line moves by a CSS animation, so
+ * it keeps going even while the phone is busy building the new page.
  */
 export function NavProgress() {
   const pathname = usePathname();
   const lineRef = useRef<HTMLDivElement>(null);
-  const controller = useRef<Controller | null>(null);
+  const finishRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const line = lineRef.current;
-    if (!line) return;
+    const bar = line?.firstElementChild as HTMLElement | null;
+    if (!line || !bar) return;
     const root = document.documentElement;
-    let value = 0;
     let active = false;
-    let creep: number | undefined;
     let timers: number[] = [];
 
-    const set = (next: number) => {
-      value = next;
-      line.style.setProperty("--nav-progress", String(next));
-    };
-
     const clear = () => {
-      window.clearInterval(creep);
       timers.forEach((timer) => window.clearTimeout(timer));
       timers = [];
     };
@@ -51,13 +43,17 @@ export function NavProgress() {
       active = false;
       clear();
       delete root.dataset.navigating;
-      set(1);
+      // Freeze the line where the animation got to, then let it run to the end.
+      const reached = parseFloat(getComputedStyle(bar).scale) || 0;
+      line.style.setProperty("--nav-progress", String(reached));
       line.dataset.state = "done";
+      void line.offsetWidth;
+      line.style.setProperty("--nav-progress", "1");
       timers.push(
         window.setTimeout(() => {
           delete line.dataset.state;
-          set(0);
-        }, 600),
+          line.style.setProperty("--nav-progress", "0");
+        }, 700),
       );
     };
 
@@ -67,37 +63,39 @@ export function NavProgress() {
       if (target.pathname === location.pathname) return;
       clear();
       active = true;
-      root.dataset.navigating = "true";
+      // Restart the line from the left even if it was still on screen.
       delete line.dataset.state;
-      set(0);
-      // Next frame, so the line grows from the left instead of jumping.
-      requestAnimationFrame(() => {
-        if (!active) return;
-        line.dataset.state = "loading";
-        set(0.15);
-      });
-      creep = window.setInterval(() => set(value + (CREEP_TO - value) * 0.12), 300);
+      void line.offsetWidth;
+      line.dataset.state = "loading";
+      root.dataset.navigating = "true";
       timers.push(window.setTimeout(finish, GIVE_UP_MS));
     };
 
-    controller.current = { finish };
+    finishRef.current = finish;
     window.addEventListener(NAV_START_EVENT, start);
     return () => {
       window.removeEventListener(NAV_START_EVENT, start);
       clear();
       delete root.dataset.navigating;
-      controller.current = null;
+      finishRef.current = null;
     };
   }, []);
 
-  // A new address means the new page is on screen.
-  useEffect(() => {
-    controller.current?.finish();
+  // A new address means the new page is on screen. A layout effect runs in
+  // the same step that puts the new page in, so the veil is already gone
+  // when the page transition takes its picture of the new page.
+  useLayoutEffect(() => {
+    finishRef.current?.();
   }, [pathname]);
 
   return (
-    <div ref={lineRef} aria-hidden className="nav-progress">
-      <div className="nav-progress-bar" />
-    </div>
+    <>
+      <div aria-hidden className="nav-veil">
+        <SunLoader label="Завантажуємо сторінку…" />
+      </div>
+      <div ref={lineRef} aria-hidden className="nav-progress">
+        <div className="nav-progress-bar" />
+      </div>
+    </>
   );
 }

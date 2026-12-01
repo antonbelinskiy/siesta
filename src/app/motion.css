@@ -302,40 +302,109 @@
   scale: 0.985;
 }
 
-/* ---- Loading line on page changes (components/NavProgress.tsx) --------
-   Appears at once on a click, creeps while the page loads (--nav-progress
-   from 0 to 1, set by the script), runs to the end and fades out. */
+/* ---- Page change in progress (components/NavProgress.tsx) ------------
+   On a click the gold line at the top shoots forward at once and then slows
+   down while the page loads; the current page fades under a light veil, and
+   if the wait gets long, the sun loader shows up in the middle. When the new
+   page is there, the line runs to the end and everything fades away. */
 .nav-progress {
   position: fixed;
   inset-inline: 0;
   top: 0;
   z-index: 60;
-  height: 3px;
+  height: 4px;
   pointer-events: none;
   opacity: 0;
   view-transition-name: nav-progress;
-  transition: opacity 350ms ease 200ms;
 }
 
 .nav-progress[data-state="loading"] {
   opacity: 1;
-  transition: opacity 120ms ease;
+}
+
+.nav-progress[data-state="done"] {
+  opacity: 0;
+  transition: opacity 300ms ease 250ms;
 }
 
 .nav-progress-bar {
   height: 100%;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-200));
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-200));
   box-shadow:
-    0 0 10px var(--color-gold-400),
+    0 0 12px var(--color-gold-400),
     0 0 4px var(--color-gold-200);
   transform-origin: left;
-  scale: var(--nav-progress, 0) 1;
-  transition: scale 300ms var(--motion-ease);
+  scale: 0 1;
 }
 
-.nav-progress:not([data-state]) .nav-progress-bar {
-  transition: none;
+.nav-progress[data-state="loading"] .nav-progress-bar {
+  animation: nav-progress-crawl 12s ease-out forwards;
+}
+
+/* --nav-progress: where the line was when the page arrived, then 1. */
+.nav-progress[data-state="done"] .nav-progress-bar {
+  scale: var(--nav-progress, 1) 1;
+  transition: scale 250ms ease-out;
+}
+
+@keyframes nav-progress-crawl {
+  0% {
+    scale: 0 1;
+  }
+  3% {
+    scale: 0.35 1;
+  }
+  12% {
+    scale: 0.6 1;
+  }
+  35% {
+    scale: 0.8 1;
+  }
+  100% {
+    scale: 0.92 1;
+  }
+}
+
+.nav-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: color-mix(in oklab, var(--color-cream-50) 55%, transparent);
+  view-transition-name: nav-veil;
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 250ms;
+}
+
+html[data-navigating] .nav-veil {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 200ms ease,
+    visibility 0s;
+}
+
+/* The sun only shows if the page takes a while. */
+.nav-veil > * {
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease;
+}
+
+html[data-navigating] .nav-veil > * {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 400ms var(--motion-ease) 600ms,
+    translate 400ms var(--motion-ease) 600ms;
 }
 
 /* While waiting, the pointer shows that something is on its way. */
@@ -343,7 +412,8 @@ html[data-navigating] {
   cursor: progress;
 }
 
-/* The line stays live on top while the pages swap over. */
+/* While the pages swap over, the line stays live on top and the veil
+   fades away above the new page. */
 ::view-transition-group(nav-progress) {
   animation: none;
   z-index: 101;
@@ -355,6 +425,10 @@ html[data-navigating] {
 
 ::view-transition-new(nav-progress) {
   animation: none;
+}
+
+::view-transition-group(nav-veil) {
+  z-index: 50;
 }
 
 /* ---- Header gains a shadow once the page scrolls ----------------------- */
@@ -566,8 +640,16 @@ html[data-navigating] {
     scale: none;
   }
 
+  /* The line stands still at two thirds and the veil comes without fading. */
+  .nav-progress[data-state="loading"] .nav-progress-bar {
+    animation: none;
+    scale: 0.65 1;
+  }
+
   .nav-progress,
-  .nav-progress-bar {
+  .nav-progress-bar,
+  .nav-veil,
+  .nav-veil > * {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
