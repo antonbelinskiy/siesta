@@ -15,7 +15,7 @@ export const config = {
   vercelProject: process.env.VERCEL_PROJECT || "siesta",
   vercelTeam: process.env.VERCEL_TEAM_SLUG || "antonbelinskiys-projects",
   /** поки домен не підключено до Vercel, прод живе тут */
-  prodUrl: process.env.PROD_URL || "https://siesta.vercel.app",
+  prodUrl: process.env.PROD_URL || "https://siesta-six.vercel.app",
   model: process.env.CLAUDE_MODEL || "claude-opus-5-5",
   /** межа витрат на одне повідомлення, USD */
   maxBudgetUsd: Number(process.env.MAX_BUDGET_USD || 3),
