@@ -46,3 +46,4 @@ next-env.d.ts
 /bot/state.json
 /bot/spend.json
 /.bot-uploads
+!.env.example
