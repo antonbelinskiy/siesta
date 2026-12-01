@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { LogoHorizontal } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
-import { site } from "@/config/site";
-
-const [mainPhone] = site.phones;
-
 const perks = [
   "Номінал на будь-яку суму",
   "До будь-якого свята",
@@ -53,7 +49,8 @@ export function GiftCertificateTeaser() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href={mainPhone.href} className="btn btn-secondary">
+            {/* Scrolls to the lead form at the bottom of the home page (LeadSection). */}
+            <a href="#zayavka" className="btn btn-secondary">
               Замовити сертифікат
             </a>
             <Link href="/contacts" className="btn btn-outline">
