@@ -5,6 +5,7 @@ import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
 import { pageMetadata } from "../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
+import { type Review, ReviewsSlider } from "@/components/ReviewsSlider";
 
 const PATH = "/reviews";
 
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 });
 
 // Real reviews only. Add new ones here as they are collected, with a source.
-const reviews = [
+const reviews: Review[] = [
   {
     author: "Вікторія Кретова",
     date: "16 березня 2021",
@@ -72,26 +73,9 @@ export default function ReviewsPage() {
       />
 
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
-        <ul className="space-y-8">
-          {reviews.map((review) => (
-            <Reveal as="li" key={review.author + review.date}>
-              <figure className="card border-l-4 border-gold-500 p-7 sm:p-10">
-                <blockquote className="font-display text-2xl leading-snug text-navy-800 sm:text-3xl">
-                  <p>«{review.text}»</p>
-                </blockquote>
-                <figcaption className="mt-6 text-slate-600">
-                  <span className="font-bold text-navy-800">
-                    {review.author}
-                  </span>
-                  {" · "}
-                  {review.date}
-                  {" · "}
-                  {review.source}
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal>
+          <ReviewsSlider reviews={reviews} />
+        </Reveal>
 
         <div className="mt-12 flex flex-wrap gap-4">
           <a
