@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CountryCard } from "@/components/countries/CountryCard";
+import { CruisesTeaser } from "@/components/CruisesTeaser";
 import { GiftCertificateTeaser } from "@/components/GiftCertificateTeaser";
 import { HeroSlider, type HeroSlide } from "@/components/HeroSlider";
 import { GoogleRating } from "@/components/GoogleRating";
@@ -153,6 +154,8 @@ export default function Home() {
           <TourSearch />
         </div>
       </section>
+
+      <CruisesTeaser />
 
       <WeddingsTeaser />
 
