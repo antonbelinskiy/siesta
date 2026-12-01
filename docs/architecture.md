@@ -36,7 +36,17 @@ Vercel previews they may show nothing: that is not a bug in the change. Two show
   (also `siesta-six.vercel.app`). The old domain `siesta.km.ua` lapsed and belongs to someone else now.
 - Any other branch → preview at `https://siesta-git-<branch>-antonbelinskiys-projects.vercel.app`.
 - Commits that touch only `bot/`, `docs/` or `CLAUDE.md` skip the Vercel build (`vercel.json` `ignoreCommand`).
-- No environment variables, no database.
+- Env (Production only, set by hand in Vercel): `DATABASE_URL` (Neon), `TELEGRAM_BOT_TOKEN` (siesta-bot), `LEADS_CHAT_IDS`.
+  Previews and local dev have none, so the lead form there says it did not send.
+- Vercel Web Analytics (`<Analytics />` in the layout), switched on in the Vercel project.
+
+## Leads («Підібрати тур» form)
+
+`components/LeadForm.tsx` (in `LeadSection`, on the home page and /contacts, anchor `#zayavka`) → server action
+`src/leads/actions.ts`: checks (`validate.ts`, tested in `validate.test.ts`: phone, hidden field, time on screen),
+max 3 leads per address in 15 minutes, insert into the Neon table `leads`, then a Telegram message through
+siesta-bot with status buttons `lead:<id>:<status>`. The bot (`bot/src/leads.ts`) owns the table schema, sets the
+status and shows `/zayavky`. Leads are customer data: never delete them or change how they are stored.
 
 ## Telegram dev bot (`bot/`)
 

@@ -1,4 +1,5 @@
 import { CtaBand } from "@/components/CtaBand";
+import { GoogleRating } from "@/components/GoogleRating";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
@@ -73,6 +74,7 @@ export default function ReviewsPage() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+        <GoogleRating className="mb-10" />
         <Reveal>
           <ReviewsSlider reviews={reviews} />
         </Reveal>

@@ -24,6 +24,8 @@ add it to `docs/company-info.md` too.
 | Closing call to action on inner pages | `src/components/CtaBand.tsx` |
 | Page titles and descriptions for Google | `pageMetadata({...})` at the top of each `page.tsx` |
 | IT-Tour module ids | `src/config/ittour.ts` |
+| Google rating badge (numbers and link) | `site.googleReviews` in `src/config/site.ts` |
+| Lead form texts | `src/components/LeadForm.tsx`, `src/components/LeadSection.tsx` |
 
 Contacts, services and FAQ feed several places at once (pages, footer, structured data, `/llms.txt`), so change them
 in their source file only.

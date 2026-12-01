@@ -6,6 +6,7 @@ import { config } from "./config";
 import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChanges, shipToMain, startBranch, useBranch } from "./git";
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
 import { transcribe, voiceProblem } from "./voice";
+import { leadSummary, leadsDb, statusLine as leadStatusLine, STATUSES, withStatus, type LeadStatus } from "./leads";
 
 /* ---------- стан: одна задача за раз, переживає перезапуск ---------- */
 type State = {
@@ -66,7 +67,7 @@ bot.command("start", (ctx) =>
       "Можна надсилати скріншоти: підпис до фото стане завданням, кілька фото альбомом підуть разом.",
       "Можна надиктувати голосове: я покажу, що почув, і візьмуся до роботи після кнопки <b>«Виконати»</b>.",
       "Поки превью відкрите, наступні повідомлення доповнюють ту саму зміну.",
-      "/status: що зараз відбувається · /stop: зупинити роботу",
+      "/status: що зараз відбувається · /stop: зупинити роботу · /zayavky: заявки з сайту",
     ].join("\n"),
     HTML,
   ),
@@ -112,6 +113,39 @@ bot.callbackQuery("cancel", async (ctx) => {
   state = { ...IDLE };
   save();
   return ctx.reply("Скасовано. На проді нічого не змінилось.");
+});
+
+/* ---------- заявки з сайту: статус кнопками, список /zayavky (leads.ts) ---------- */
+const leads = config.databaseUrl ? leadsDb(config.databaseUrl) : null;
+const whoIs = (ctx: Context) => ctx.from?.first_name || ctx.from?.username || "хтось";
+
+bot.callbackQuery(/^lead:(\d+):(contacted|booked|declined)$/, async (ctx) => {
+  if (!leads) return ctx.answerCallbackQuery({ text: "База заявок не налаштована." });
+  const [, rawId, rawStatus] = ctx.match;
+  const status = rawStatus as LeadStatus;
+  const by = whoIs(ctx);
+  const lead = await leads.setStatus(Number(rawId), status, by);
+  if (!lead) return ctx.answerCallbackQuery({ text: "Такої заявки немає." });
+  await ctx.answerCallbackQuery({ text: STATUSES[status] });
+  // те саме повідомлення в усіх чатах, куди прийшла заявка; кнопки лишаються, щоб змінити статус
+  const text = withStatus(ctx.callbackQuery.message?.text ?? `Заявка №${lead.id}`, leadStatusLine(status, by, new Date()));
+  const markup = ctx.callbackQuery.message?.reply_markup;
+  const targets = lead.tg_messages.length
+    ? lead.tg_messages
+    : ctx.callbackQuery.message
+      ? [{ chat: ctx.callbackQuery.message.chat.id, message: ctx.callbackQuery.message.message_id }]
+      : [];
+  for (const t of targets) await ctx.api.editMessageText(t.chat, t.message, text, { reply_markup: markup }).catch(() => {});
+});
+
+bot.command("zayavky", async (ctx) => {
+  if (!leads) return ctx.reply("База заявок ще не налаштована.");
+  const { fresh, latest } = await leads.list();
+  const parts = [
+    fresh.length ? `<b>Необроблені: ${fresh.length}</b>\n\n${fresh.map((l) => esc(leadSummary(l))).join("\n\n")}` : "Необроблених заявок немає.",
+    latest.length ? `<b>Останні оброблені</b>\n\n${latest.map((l) => esc(leadSummary(l))).join("\n\n")}` : "",
+  ].filter(Boolean);
+  return ctx.reply(clip(parts.join("\n\n—\n\n")), HTML);
 });
 
 bot.on("message:text", async (ctx) => {
@@ -389,6 +423,8 @@ await bot.api.setMyCommands([
   { command: "start", description: "Як користуватись" },
   { command: "status", description: "Що зараз відбувається" },
   { command: "stop", description: "Зупинити роботу" },
+  { command: "zayavky", description: "Заявки з сайту" },
 ]);
+if (leads) await leads.ensureSchema().then(() => console.log("leads: таблиця готова"), (e) => console.error("leads: схема", e));
 console.log(`siesta-bot: старт, дозволені ${[...config.allowed].join(", ")}`);
 await bot.start({ drop_pending_updates: false });

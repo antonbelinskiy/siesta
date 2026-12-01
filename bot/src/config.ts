@@ -25,6 +25,8 @@ export const config = {
   /** розпізнавання голосових (voice.ts); без ключа бот просить писати текстом */
   openaiApiKey: process.env.OPENAI_API_KEY || "",
   transcribeModel: process.env.OPENAI_TRANSCRIBE_MODEL || "gpt-transcribe",
+  /** база заявок з сайту (leads.ts); без неї кнопки й /zayavky кажуть, що заявки не налаштовані */
+  databaseUrl: process.env.DATABASE_URL || "",
 };
 // ANTHROPIC_API_KEY читає сам Agent SDK із середовища
 need("ANTHROPIC_API_KEY");

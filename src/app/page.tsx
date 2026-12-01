@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CountryCard } from "@/components/countries/CountryCard";
 import { GiftCertificateTeaser } from "@/components/GiftCertificateTeaser";
 import { HeroSlider, type HeroSlide } from "@/components/HeroSlider";
+import { GoogleRating } from "@/components/GoogleRating";
 import { HotToursTeaser } from "@/components/HotToursTeaser";
+import { LeadSection } from "@/components/LeadSection";
 import { TourSearch } from "@/components/ittour/TourSearch";
 import { site } from "@/config/site";
 import { countries, getCountry } from "@/content/countries";
@@ -126,6 +128,7 @@ const heroSlides: HeroSlide[] = [
             Екскурсійні тури
           </Link>
         </div>
+        <GoogleRating tone="navy" className="mt-8" />
       </>
     ),
   },
@@ -194,6 +197,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <LeadSection page="/" />
     </PageTransition>
   );
 }

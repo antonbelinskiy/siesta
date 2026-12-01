@@ -36,7 +36,15 @@ default 50) is the bot's own ledger in `/srv/siesta-bot/spend.json`: the SDK rep
 the increase is added. The API key belongs to a separate Anthropic organization with a $50 monthly limit, so the
 ledger counts everything on that key (except runs that crash before reporting a cost).
 The agent's environment has no `TELEGRAM_BOT_TOKEN` or `OPENAI_API_KEY` (`agentEnv` in `util.ts`): its bash
-commands inherit the environment, and it needs neither.
+commands inherit the environment, and it needs neither (nor `DATABASE_URL`).
+
+## Leads from the site
+
+The site's form (`src/leads/actions.ts`) stores a lead in the Neon table `leads` and sends it through this bot's
+token to `LEADS_CHAT_IDS` with buttons `lead:<id>:contacted|booked|declined`. `src/leads.ts` creates the table on
+start (`DATABASE_URL` in `.env`, the same database as in Vercel), sets the status and edits the message in every
+chat (`tg_messages`), and `/zayavky` lists new and recent leads. Only `ALLOWED_USER_IDS` can press the buttons, so
+every id in `LEADS_CHAT_IDS` must be in it. The guard blocks data-deleting lines and removal of `src/leads`.
 
 ## Files
 

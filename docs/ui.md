@@ -15,7 +15,7 @@ Use the Tailwind classes, never raw colours.
 | `bg-gold-500` | brand gold for fills, rules, the primary button. **Never as text on light** |
 | `text-gold-700` | gold text on light backgrounds (eyebrows, small accents) |
 | `text-gold-200` / `text-gold-300` | headings / accent text on navy |
-| `bg-coral` | hot-price badge only |
+| `bg-coral` / `text-coral` | hot-price badge; form error messages |
 | `rounded-button`, `rounded-card`, `rounded-panel`; `shadow-card`, `shadow-panel` | radii and shadows |
 | `font-display` | headings (Cormorant Garamond). `font-sans` body (Wix Madefor Text), `font-label` buttons and eyebrows |
 

@@ -9,16 +9,16 @@ const DESTRUCTIVE = [
   /\.delete\(\s*(schema\.)?\w+\s*\)/,
 ];
 /**
- * Що виконується при збірці. Бази й міграцій у сайту немає; якщо з'являться
- * скрипти збірки чи міграції, вони потраплять сюди.
+ * Код, що працює з даними: заявки з сайту (src/leads, таблиця leads у Neon), а також
+ * скрипти збірки й міграції, якщо з'являться. Видалення даних тут бот не пушить.
  */
-export const BUILD_TIME_DIRS = ["scripts", "migrations", "drizzle"];
-const BUILD_TIME = new RegExp(`^(${BUILD_TIME_DIRS.join("|")})/`);
+export const DATA_DIRS = ["src/leads", "scripts", "migrations", "drizzle"];
+const DATA_CODE = new RegExp(`^(${DATA_DIRS.join("|")})/`);
 
 export type Added = { file: string; line: string };
 
 export function destructiveChanges(added: Added[]): string[] {
-  const hits = added.filter((a) => BUILD_TIME.test(a.file) && DESTRUCTIVE.some((re) => re.test(a.line)));
+  const hits = added.filter((a) => DATA_CODE.test(a.file) && DESTRUCTIVE.some((re) => re.test(a.line)));
   return [...new Set(hits.map((h) => `${h.file}: ${h.line.trim().slice(0, 120)}`))];
 }
 
@@ -29,6 +29,7 @@ export const PROTECTED = [
   "src/components",
   "src/config",
   "src/content",
+  "src/leads",
   "public",
   "public/images",
   "brand",

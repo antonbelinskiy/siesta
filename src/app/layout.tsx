@@ -7,6 +7,7 @@ import {
 import { NavProgress } from "@/components/NavProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Analytics } from "@vercel/analytics/next";
 import { Splash } from "@/components/splash/Splash";
 import { site } from "@/config/site";
 import { headerNav } from "@/content/headerNav";
@@ -79,6 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <JsonLd data={travelAgencyJsonLd} />
         <JsonLd data={webSiteJsonLd} />
+        {/* Vercel Web Analytics: visits without cookies. Counts only once it is
+            switched on in the Vercel project (Analytics tab). */}
+        <Analytics />
       </body>
     </html>
   );

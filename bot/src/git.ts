@@ -94,7 +94,7 @@ export async function gate(cwd: string): Promise<{ ok: true } | { ok: false; log
 
 /** що змінено відносно main, включно з незакоміченим: для перевірки перед пушем */
 export async function guardProblems(cwd: string): Promise<string[]> {
-  const { BUILD_TIME_DIRS, destructiveChanges, massDeletion } = await import("./guard");
+  const { DATA_DIRS, destructiveChanges, massDeletion } = await import("./guard");
   const fs = await import("node:fs");
   const path = await import("node:path");
   const status = (await git(cwd, "diff", "--name-status", "origin/main")).split("\n").filter(Boolean);
@@ -104,11 +104,11 @@ export async function guardProblems(cwd: string): Promise<string[]> {
   // додані рядки в міграціях і скриптах збірки, з урахуванням нових файлів
   const added: { file: string; line: string }[] = [];
   let file = "";
-  for (const l of (await git(cwd, "diff", "-U0", "origin/main", "--", ...BUILD_TIME_DIRS)).split("\n")) {
+  for (const l of (await git(cwd, "diff", "-U0", "origin/main", "--", ...DATA_DIRS)).split("\n")) {
     if (l.startsWith("+++ ")) file = l.replace(/^\+\+\+ (b\/)?/, "");
     else if (l.startsWith("+") && !l.startsWith("+++")) added.push({ file, line: l.slice(1) });
   }
-  for (const f of (await git(cwd, "ls-files", "--others", "--exclude-standard", "--", ...BUILD_TIME_DIRS)).split("\n").filter(Boolean))
+  for (const f of (await git(cwd, "ls-files", "--others", "--exclude-standard", "--", ...DATA_DIRS)).split("\n").filter(Boolean))
     for (const line of fs.readFileSync(path.join(cwd, f), "utf8").split("\n")) added.push({ file: f, line });
   const out = destructiveChanges(added).map((h) => `Видалення даних: ${h}`);
   const mass = massDeletion(deleted, before, after);
