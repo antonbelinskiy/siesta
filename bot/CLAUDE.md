@@ -26,11 +26,17 @@ touch its service, user or files in `/srv/strength-bot` and `/srv/strength-diary
    «На прод» (`shipToMain`: rebase on main, push to main) and «Скасувати» (`dropBranch`).
 6. While a preview is open, new messages continue the same branch and the same SDK session (`resume`).
    Screenshots (photos, image files, albums) are saved to `.bot-uploads/` in the workspace and passed to the agent.
+7. Voice and audio messages (`voice.ts`): up to 5 minutes, transcribed by OpenAI (`OPENAI_API_KEY`,
+   `OPENAI_TRANSCRIBE_MODEL`, default `gpt-transcribe`) with a hint of site words. The bot shows «Я почув: …» with
+   «Виконати» / «Скасувати»; only «Виконати» turns the text into a task. Audio is not stored. Without the key the bot
+   asks for text. OpenAI cost is not in the spend ledger.
 
 State survives restarts in `/srv/siesta-bot/state.json`. Monthly spend (for "% of limit", `MONTHLY_LIMIT_USD`,
 default 50) is the bot's own ledger in `/srv/siesta-bot/spend.json`: the SDK reports a cumulative session cost, only
 the increase is added. The API key belongs to a separate Anthropic organization with a $50 monthly limit, so the
 ledger counts everything on that key (except runs that crash before reporting a cost).
+The agent's environment has no `TELEGRAM_BOT_TOKEN` or `OPENAI_API_KEY` (`agentEnv` in `util.ts`): its bash
+commands inherit the environment, and it needs neither.
 
 ## Files
 

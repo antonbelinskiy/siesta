@@ -5,6 +5,7 @@ import { runAgent } from "./agent";
 import { config } from "./config";
 import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChanges, shipToMain, startBranch, useBranch } from "./git";
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
+import { transcribe, voiceProblem } from "./voice";
 
 /* ---------- стан: одна задача за раз, переживає перезапуск ---------- */
 type State = {
@@ -63,6 +64,7 @@ bot.command("start", (ctx) =>
       "Я внесу зміни, перевірю, що сайт збирається, і надішлю посилання на превью. Відвідувачі сайту нічого не побачать, доки ви не натиснете <b>«На прод»</b>.",
       "",
       "Можна надсилати скріншоти: підпис до фото стане завданням, кілька фото альбомом підуть разом.",
+      "Можна надиктувати голосове: я покажу, що почув, і візьмуся до роботи після кнопки <b>«Виконати»</b>.",
       "Поки превью відкрите, наступні повідомлення доповнюють ту саму зміну.",
       "/status: що зараз відбувається · /stop: зупинити роботу",
     ].join("\n"),
@@ -144,9 +146,55 @@ function onImage(ctx: Context, fileId: string) {
 bot.on("message:photo", (ctx) => onImage(ctx, ctx.message.photo.at(-1)!.file_id));
 bot.on("message:document", (ctx) => {
   const d = ctx.message.document;
-  if (!d.mime_type?.startsWith("image/")) return ctx.reply("Я розумію текст і картинки (скріншоти). Інші файли поки не читаю.");
+  if (!d.mime_type?.startsWith("image/")) return ctx.reply("Я розумію текст, голосові й картинки (скріншоти). Інші файли поки не читаю.");
   if ((d.file_size ?? 0) > 20 * 1024 * 1024) return ctx.reply("Картинка завелика, максимум 20 МБ.");
   onImage(ctx, d.file_id);
+});
+
+/** вміст файлу з Telegram і його шлях на серверах Telegram (для розширення) */
+async function telegramFile(fileId: string) {
+  const f = await bot.api.getFile(fileId);
+  const r = await fetch(`https://api.telegram.org/file/bot${config.telegramToken}/${f.file_path}`);
+  if (!r.ok) throw new Error(`Не вдалося завантажити файл з Telegram (${r.status})`);
+  return { data: Buffer.from(await r.arrayBuffer()), filePath: f.file_path ?? "" };
+}
+
+/* ---------- голосові: розпізнаємо, показуємо текст, виконуємо після «Виконати» ---------- */
+/** розпізнані, але ще не підтверджені голосові; після перезапуску бота кнопки застарівають */
+const heard = new Map<string, string>();
+async function onVoice(ctx: Context, fileId: string, durationSec: number, bytes: number | undefined, filename: string) {
+  if (!config.openaiApiKey) return ctx.reply("Голосові поки не налаштовані. Напишіть, будь ласка, текстом.");
+  const problem = voiceProblem(durationSec, bytes);
+  if (problem) return ctx.reply(problem);
+  const msg = await ctx.reply("🎙 Слухаю голосове…");
+  const edit = (text: string, extra: object = {}) => ctx.api.editMessageText(msg.chat.id, msg.message_id, text, { ...HTML, ...extra });
+  try {
+    const { data } = await telegramFile(fileId);
+    const text = await transcribe({ apiKey: config.openaiApiKey, model: config.transcribeModel }, data, filename);
+    if (!text) return edit("Не розчув слів. Спробуйте ще раз або напишіть текстом.");
+    const id = Math.random().toString(36).slice(2, 10);
+    heard.set(id, text);
+    const keyboard = new InlineKeyboard().text("✅ Виконати", `voice:${id}:go`).text("✖️ Скасувати", `voice:${id}:no`);
+    return edit(`🎙 Я почув:\n\n<i>${esc(clip(text, 3000))}</i>\n\nВиконати? Якщо почув не так, скасуйте й надиктуйте або напишіть ще раз.`, { reply_markup: keyboard });
+  } catch (e) {
+    console.error("voice", (e as Error).message);
+    return edit(`⚠️ ${esc(clip((e as Error).message, 500))}\nНапишіть, будь ласка, текстом.`);
+  }
+}
+bot.on("message:voice", (ctx) => onVoice(ctx, ctx.message.voice.file_id, ctx.message.voice.duration, ctx.message.voice.file_size, "voice.ogg"));
+bot.on("message:audio", (ctx) => {
+  const a = ctx.message.audio;
+  return onVoice(ctx, a.file_id, a.duration, a.file_size, a.file_name || "audio.mp3");
+});
+bot.callbackQuery(/^voice:(\w+):(go|no)$/, async (ctx) => {
+  await ctx.answerCallbackQuery();
+  await ctx.editMessageReplyMarkup().catch(() => {});
+  const [, id, choice] = ctx.match;
+  const text = heard.get(id);
+  heard.delete(id);
+  if (!text) return ctx.reply("Ця кнопка застаріла. Надиктуйте або напишіть ще раз.");
+  if (choice === "no") return ctx.reply("Добре, не виконую. Надиктуйте ще раз або напишіть текстом.");
+  return submit(ctx, text, []);
 });
 
 const UPLOADS = ".bot-uploads";
@@ -161,12 +209,10 @@ async function download(fileIds: string[]) {
   }
   const out: string[] = [];
   for (const [i, id] of fileIds.entries()) {
-    const f = await bot.api.getFile(id);
-    const ext = path.extname(f.file_path ?? "").toLowerCase() || ".jpg";
-    const r = await fetch(`https://api.telegram.org/file/bot${config.telegramToken}/${f.file_path}`);
-    if (!r.ok) throw new Error(`Не вдалося завантажити картинку (${r.status})`);
+    const { data, filePath } = await telegramFile(id);
+    const ext = path.extname(filePath).toLowerCase() || ".jpg";
     const name = `${Date.now()}-${i + 1}${ext}`;
-    fs.writeFileSync(path.join(dir, name), Buffer.from(await r.arrayBuffer()));
+    fs.writeFileSync(path.join(dir, name), data);
     out.push(`${UPLOADS}/${name}`);
   }
   return out;

@@ -2,7 +2,7 @@ import { createSdkMcpServer, query, tool, type SDKMessage } from "@anthropic-ai/
 import { z } from "zod";
 import { config } from "./config";
 import { downloadImage, IMAGE_HOSTS } from "./images";
-import { checkTool, describeTool, splitCommit } from "./util";
+import { agentEnv, checkTool, describeTool, splitCommit } from "./util";
 
 /* Свої інструменти агента. Повна назва для canUseTool: mcp__siesta__<name> (див. checkTool). */
 const siestaTools = createSdkMcpServer({
@@ -81,7 +81,7 @@ export async function runAgent(
         const v = checkTool(tool, input, config.workspace);
         return v.ok ? { behavior: "allow", updatedInput: input } : { behavior: "deny", message: v.reason };
       },
-      env: { ...process.env, CLAUDE_AGENT_SDK_CLIENT_APP: "siesta-bot/1.0" },
+      env: { ...agentEnv(process.env), CLAUDE_AGENT_SDK_CLIENT_APP: "siesta-bot/1.0" },
     },
   });
 

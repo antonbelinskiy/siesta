@@ -114,6 +114,17 @@ export function describeTool(tool: string, input: Record<string, unknown>, works
   }
 }
 
+/**
+ * Середовище для агента: його bash-команди успадковують усе, тож прибираємо секрети,
+ * які йому не потрібні. ANTHROPIC_API_KEY лишається: без нього Agent SDK не працює.
+ */
+export const AGENT_HIDDEN_ENV = ["TELEGRAM_BOT_TOKEN", "OPENAI_API_KEY"];
+export function agentEnv(env: NodeJS.ProcessEnv): Record<string, string | undefined> {
+  const out: Record<string, string | undefined> = { ...env };
+  for (const k of AGENT_HIDDEN_ENV) delete out[k];
+  return out;
+}
+
 /** текст задачі для агента зі скріншотами: шляхи відносні до репозиторію */
 export function promptWithImages(text: string, paths: string[]) {
   const ask = text.trim() || "Подивись на скріншот і зроби, що на ньому видно або позначено.";

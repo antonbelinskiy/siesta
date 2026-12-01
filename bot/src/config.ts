@@ -22,6 +22,9 @@ export const config = {
   /** місячний ліміт організації в Console, USD: від нього рахуємо відсотки */
   monthlyLimitUsd: Number(process.env.MONTHLY_LIMIT_USD || 50),
   spendFile: process.env.SPEND_FILE || "/srv/siesta-bot/spend.json",
+  /** розпізнавання голосових (voice.ts); без ключа бот просить писати текстом */
+  openaiApiKey: process.env.OPENAI_API_KEY || "",
+  transcribeModel: process.env.OPENAI_TRANSCRIBE_MODEL || "gpt-transcribe",
 };
 // ANTHROPIC_API_KEY читає сам Agent SDK із середовища
 need("ANTHROPIC_API_KEY");
