@@ -72,7 +72,7 @@ export default function ReviewsPage() {
         lead="98% туристів, які залишили відгук у Facebook, рекомендують «Сієсту»."
       />
 
-      <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <Reveal>
           <ReviewsSlider reviews={reviews} />
         </Reveal>
