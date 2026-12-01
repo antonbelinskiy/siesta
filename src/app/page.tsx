@@ -72,6 +72,8 @@ export default function Home() {
         </div>
       </section>
 
+      <WeddingsTeaser />
+
       <HotToursTeaser />
 
       <section aria-labelledby="countries-title" className="bg-cream-100">
@@ -110,8 +112,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-
-      <WeddingsTeaser />
     </PageTransition>
   );
 }
