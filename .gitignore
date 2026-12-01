@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Telegram dev bot (bot/CLAUDE.md)
+/bot/node_modules
+/bot/.env
+/bot/state.json
+/bot/spend.json
+/.bot-uploads

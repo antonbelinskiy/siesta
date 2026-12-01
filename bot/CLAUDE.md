@@ -1,0 +1,50 @@
+# siesta-bot
+
+Telegram bot that lets Iryna (the agency owner) change the site by chatting. Runs on the VPS 45.32.155.178 as the
+systemd service `siesta-bot`, user `siesta-bot`. The same server runs `strength-bot` for another project: never
+touch its service, user or files in `/srv/strength-bot` and `/srv/strength-diary`.
+
+## How it works
+
+1. A message from an allowed Telegram id (`ALLOWED_USER_IDS`) starts a task: branch `bot-<mmdd>-<rand>` from
+   `origin/main` in the workspace `/srv/siesta-site` (`git.ts` `startBranch`).
+2. `agent.ts` runs the Claude Agent SDK (`claude-opus-5-5`) in that workspace with the rules for Iryna (Ukrainian,
+   no invented facts, never delete the site or its content). `canUseTool` → `checkTool` (`util.ts`) denies files
+   outside the repo, `.env`, `.git`, `.vercel`, `bot/`, and bash with push/ssh/sudo/curl/vercel/gh or the bots'
+   server folders. The agent ends its answer with `COMMIT: <message>`; `splitCommit` takes it out.
+3. `guardProblems()` (`guard.ts`) blocks the change before any push if a protected path disappears (`src`,
+   `src/app`, `src/components`, `src/config`, `src/content`, `public/images`, `brand`, `docs`,
+   `docs/company-info.md`, `CLAUDE.md`, `package.json`, `next.config.ts`), if more than 15 files are deleted, or if
+   build-time scripts or migrations (`scripts/`, `migrations/`, `drizzle/`; none exist yet) drop or delete data.
+   Such changes are done by Anton by hand.
+4. `gate()` runs `npm ci`, `npm run check` (types, lint), `npx next build`; one automatic fix-up round if it fails.
+5. Commit (authored as Anton Belinskyi, GitHub noreply email) and push; wait for the Vercel branch preview; buttons
+   «На прод» (`shipToMain`: rebase on main, push to main) and «Скасувати» (`dropBranch`).
+6. While a preview is open, new messages continue the same branch and the same SDK session (`resume`).
+   Screenshots (photos, image files, albums) are saved to `.bot-uploads/` in the workspace and passed to the agent.
+
+State survives restarts in `/srv/siesta-bot/state.json`. Monthly spend (for "% of limit", `MONTHLY_LIMIT_USD`,
+default 50) is the bot's own ledger in `/srv/siesta-bot/spend.json`: the SDK reports a cumulative session cost, only
+the increase is added. The API key belongs to a separate Anthropic organization with a $50 monthly limit, so the
+ledger counts everything on that key (except runs that crash before reporting a cost).
+
+## Files
+
+`src/main.ts` Telegram handlers and the task flow · `src/agent.ts` Agent SDK call and the agent's rules ·
+`src/git.ts` git and the check gate · `src/guard.ts` what is never pushed · `src/util.ts` pure helpers ·
+`src/config.ts` env (`.env.example` lists every variable).
+
+## On the server
+
+- Code: `/srv/siesta-bot/repo` (a clone of this repo; the bot runs from `bot/`). Secrets: `/srv/siesta-bot/.env` (600).
+- Workspace: `/srv/siesta-site`. GitHub access: deploy key `~siesta-bot/.ssh/siesta_deploy` with write access.
+- Deploy a bot change: push to main, then
+  `ssh root@45.32.155.178 'su - siesta-bot -c "cd /srv/siesta-bot/repo && git pull -q && cd bot && pnpm install --frozen-lockfile" && systemctl restart siesta-bot'`.
+  Check first that `/srv/siesta-bot/state.json` is not `"phase": "working"`, or you kill a running task.
+- Logs: `journalctl -u siesta-bot -f`.
+
+## Rules
+
+- `pnpm test` and `pnpm typecheck` in `bot/` before pushing. The bot uses pnpm; the site uses npm.
+- Anything that widens what the agent may do (`checkTool`) needs a test for the new allowed and denied cases.
+- Never log or echo secrets; the bot only checks that they are set.
