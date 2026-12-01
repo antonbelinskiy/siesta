@@ -43,6 +43,9 @@ export const metadata: Metadata = {
     template: "%s — Сієста, Хмельницький",
   },
   description: site.description,
+  // Google Search Console ownership check for siestakhm.com. Keep it: Google
+  // re-checks it, and removing it drops access to the Search Console data.
+  verification: { google: "OH4vdz-I12VA1fNLZK1ZKh012jt2JuaixO3VnjMT9hk" },
 };
 
 export const viewport: Viewport = {
