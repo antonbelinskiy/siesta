@@ -1,10 +1,10 @@
 // IT-Tour module IDs from the agency cabinet (ittour.com.ua → Модулі).
 // They are public embed IDs, not secrets. IT-Tour only serves the modules to
-// the domain saved in the cabinet, plus localhost.
-export const ITTOUR_SEARCH_ID = "527904D1110G9256667498O2";
+// the domain saved in the cabinet for each module, plus localhost.
+export const ITTOUR_SEARCH_ID = "D34735G4428658N64204252";
 
 // One id serves all three showcases below.
-export const ITTOUR_SHOWCASE_ID = "880517D65G3591410N805520";
+export const ITTOUR_SHOWCASE_ID = "404D5G23636281849N63140";
 
 // `type` values of showcase_search.jsx.
 export const ITTOUR_SHOWCASE_HOT_PRICE = "110"; // "Hot Price v3"
