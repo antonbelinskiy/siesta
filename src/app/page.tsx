@@ -48,6 +48,9 @@ export default function Home() {
             <Link href="/tours" className="btn btn-ghost">
               Гарячі тури
             </Link>
+            <Link href="/excursions" className="btn btn-ghost">
+              Екскурсійні тури
+            </Link>
           </div>
         </div>
       </section>
