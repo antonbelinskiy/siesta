@@ -127,17 +127,22 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
       <div
         aria-hidden
         data-open={open}
+        inert={!open}
         onClick={close}
         className="menu-backdrop absolute inset-x-0 top-full h-dvh bg-navy-950/45 lg:hidden"
       />
 
       {/* Opens over the page instead of pushing it down. Closed, it is
           hidden with `visibility`, which also keeps it out of the tab order
-          and away from screen readers. */}
+          and away from screen readers. `inert` and the closed .menu-sheet
+          styles make sure it also takes no taps: Safari on iPhone let the
+          hidden, scrollable menu catch taps meant for the page under it, so
+          a button opened whatever menu link sat above it. */}
       <nav
         id={MENU_ID}
         aria-label="Мобільне меню"
         data-open={open}
+        inert={!open}
         className="menu-sheet absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-navy-900 shadow-panel lg:hidden"
       >
         <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">

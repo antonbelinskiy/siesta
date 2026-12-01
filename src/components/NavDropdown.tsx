@@ -110,6 +110,8 @@ export function NavDropdown({ item, active, pathname }: Props) {
       <div
         id={panelId}
         data-open={open}
+        // Closed, it cannot be tapped or tabbed to, see .nav-panel.
+        inert={!open}
         className="nav-panel absolute left-0 top-full z-50 pt-2"
       >
         <ul className="min-w-56 rounded-card border border-gold-200/30 bg-navy-900 p-2 shadow-panel">
@@ -162,7 +164,7 @@ export function MobileNavDropdown({
         <Chevron open={open} />
       </button>
       {/* Grows open instead of appearing at once, see .disclosure. */}
-      <div id={panelId} data-open={open} className="disclosure">
+      <div id={panelId} data-open={open} inert={!open} className="disclosure">
         <div>
           <ul className="border-l border-gold-200/20 pb-2 pl-4">
             {item.children?.map((child) => (
@@ -170,7 +172,11 @@ export function MobileNavDropdown({
                 <Link
                   href={child.href}
                   aria-current={pathname === child.href ? "page" : undefined}
-                  onClick={onNavigate}
+                  onClick={() => {
+                    // Folded again the next time the menu opens.
+                    setOpen(false);
+                    onNavigate?.();
+                  }}
                   className={`block py-2.5 text-base ${focusRing} ${
                     pathname === child.href ? "text-gold-300" : ""
                   }`}

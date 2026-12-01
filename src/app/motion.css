@@ -29,6 +29,21 @@
     visibility 0s;
 }
 
+/* ---- Closed menus take no taps --------------------------------------
+   `visibility: hidden` alone is not enough on iPhone: Safari let the hidden
+   mobile menu, which scrolls, catch taps meant for the page under it. Closed
+   menus also stop being scroll boxes. */
+.nav-panel:not([data-open="true"]),
+.menu-sheet:not([data-open="true"]),
+.menu-backdrop:not([data-open="true"]),
+.disclosure:not([data-open="true"]) {
+  pointer-events: none;
+}
+
+.menu-sheet:not([data-open="true"]) {
+  overflow: hidden;
+}
+
 /* ---- Header links: a gold line grows under the hovered or current one -- */
 .nav-link {
   position: relative;
