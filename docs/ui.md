@@ -31,6 +31,9 @@ Use the Tailwind classes, never raw colours.
 ## Motion (`src/app/motion.css`)
 
 Quiet and short: menus, scroll reveal, hover lift on `.card-link`, page transitions (`globals.css`), the intro splash.
+On a click to another page `NavProgress` (in the layout) shows a gold loading line at the top at once; it starts from
+`onRouterTransitionStart` in `src/instrumentation-client.ts` and ends when the address changes. `.btn` and
+`.card-link` sink a little while pressed.
 Everything switches off under `prefers-reduced-motion`; keep that for anything new.
 
 ## Layout

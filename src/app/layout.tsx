@@ -4,6 +4,7 @@ import {
   Wix_Madefor_Display,
   Wix_Madefor_Text,
 } from "next/font/google";
+import { NavProgress } from "@/components/NavProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Splash } from "@/components/splash/Splash";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <Splash />
+        <NavProgress />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-button focus:bg-gold-500 focus:px-5 focus:py-3 focus:font-bold focus:text-navy-900"

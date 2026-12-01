@@ -279,13 +279,82 @@
   .card-link {
     transition:
       translate 300ms var(--motion-ease),
-      box-shadow 300ms var(--motion-ease);
+      box-shadow 300ms var(--motion-ease),
+      scale 150ms ease;
   }
 
   .card-link:hover {
     translate: 0 -4px;
     box-shadow: var(--shadow-panel);
   }
+}
+
+/* ---- Pressed buttons and cards sink in a little, so a tap is felt ------ */
+.btn:active {
+  scale: 0.97;
+}
+
+.card-link {
+  transition: scale 150ms ease;
+}
+
+.card-link:active {
+  scale: 0.985;
+}
+
+/* ---- Loading line on page changes (components/NavProgress.tsx) --------
+   Appears at once on a click, creeps while the page loads (--nav-progress
+   from 0 to 1, set by the script), runs to the end and fades out. */
+.nav-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  view-transition-name: nav-progress;
+  transition: opacity 350ms ease 200ms;
+}
+
+.nav-progress[data-state="loading"] {
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+
+.nav-progress-bar {
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-200));
+  box-shadow:
+    0 0 10px var(--color-gold-400),
+    0 0 4px var(--color-gold-200);
+  transform-origin: left;
+  scale: var(--nav-progress, 0) 1;
+  transition: scale 300ms var(--motion-ease);
+}
+
+.nav-progress:not([data-state]) .nav-progress-bar {
+  transition: none;
+}
+
+/* While waiting, the pointer shows that something is on its way. */
+html[data-navigating] {
+  cursor: progress;
+}
+
+/* The line stays live on top while the pages swap over. */
+::view-transition-group(nav-progress) {
+  animation: none;
+  z-index: 101;
+}
+
+::view-transition-old(nav-progress) {
+  display: none;
+}
+
+::view-transition-new(nav-progress) {
+  animation: none;
 }
 
 /* ---- Header gains a shadow once the page scrolls ----------------------- */
@@ -489,6 +558,18 @@
 
   .hero-slide {
     translate: none !important;
+  }
+
+  /* No sinking on press; the loading line jumps instead of gliding. */
+  .btn:active,
+  .card-link:active {
+    scale: none;
+  }
+
+  .nav-progress,
+  .nav-progress-bar {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 
   /* No zoom, and no running line, so slides only change by hand. */
