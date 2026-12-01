@@ -1,7 +1,7 @@
 export const site = {
   name: "Сієста",
   tagline: "Туристична агенція",
-  url: "https://siesta.km.ua",
+  url: "https://siestakhm.com",
   since: 2003,
   slogan: "Твоя подорож починається тут",
   description:

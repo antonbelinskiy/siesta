@@ -54,6 +54,6 @@ export const faq = [
   },
   {
     question: "Ви пов’язані з «Сієстою» в Києві?",
-    answer: `Ні. «${site.name}» — окрема туристична агенція з Хмельницького (${site.street}). Наші сторінки: сайт siesta.km.ua, Instagram @siestaturagenstvo і Facebook siestakhm.`,
+    answer: `Ні. «${site.name}» — окрема туристична агенція з Хмельницького (${site.street}). Наші сторінки: сайт siestakhm.com, Instagram @siestaturagenstvo і Facebook siestakhm.`,
   },
 ] as const;
