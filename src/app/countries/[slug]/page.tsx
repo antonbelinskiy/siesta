@@ -14,7 +14,7 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-/** All eight countries are prerendered at build time. */
+/** Every country is prerendered at build time. */
 export function generateStaticParams() {
   return countries.map(({ slug }) => ({ slug }));
 }
@@ -26,7 +26,7 @@ export function generateStaticParams() {
 //   can still set the status code. Without it Next.js sends the shared shell
 //   first, and by then the response is already a 200.
 // - `instant = false`: the page reads the slug before rendering anything, so a
-//   navigation waits for the server. The eight pages are prerendered, so the
+//   navigation waits for the server. The country pages are prerendered, so the
 //   wait is short.
 export const ensureStatic = "navigation";
 export const instant = false;

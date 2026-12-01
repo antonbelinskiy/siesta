@@ -11,7 +11,7 @@ const TOUR_PAGES = ["/tours", "/excursions", "/weddings"];
  *
  * Import this from server components only and hand it to the header as a prop.
  * The header runs in the browser; importing the countries data there would
- * ship every country's texts to every visitor just to show eight names.
+ * ship every country's texts to every visitor just to show their names.
  */
 export const headerNav: NavItem[] = nav.flatMap((item): NavItem[] => {
   if (item.href === TOUR_PAGES[0]) {
