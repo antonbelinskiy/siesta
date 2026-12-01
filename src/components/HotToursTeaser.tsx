@@ -34,7 +34,7 @@ export function HotToursTeaser() {
               id="hot-title"
               className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-gold-200 sm:text-5xl"
             >
-              Відпочинок, який ще можна встигнути
+              Відпочинок, на який ще можна встигнути
             </h2>
             <p className="mt-5 max-w-md text-lg text-navy-200">
               Тури з вильотом найближчими днями за найкращими цінами зараз,
