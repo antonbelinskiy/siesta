@@ -45,6 +45,6 @@ ledger counts everything on that key (except runs that crash before reporting a 
 
 ## Rules
 
-- `pnpm test` and `pnpm typecheck` in `bot/` before pushing. The bot uses pnpm; the site uses npm.
+- `pnpm test` and `pnpm typecheck` in `bot/` before pushing. The bot uses pnpm 12 (`packageManager`), the site uses npm. pnpm refuses packages younger than 24 hours and runs only the build scripts listed in `pnpm-workspace.yaml` `allowBuilds` (esbuild, for tsx).
 - Anything that widens what the agent may do (`checkTool`) needs a test for the new allowed and denied cases.
 - Never log or echo secrets; the bot only checks that they are set.
