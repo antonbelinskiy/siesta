@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
@@ -193,11 +192,6 @@ export default function WeddingsPage() {
           </ul>
         </div>
       </section>
-
-      <CtaBand
-        title="Готуєтеся до весілля?"
-        text="Зателефонуйте нам — розкажемо, як може виглядати ваша весільна подорож."
-      />
     </PageTransition>
   );
 }

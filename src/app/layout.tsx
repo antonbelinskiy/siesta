@@ -8,6 +8,7 @@ import { NavProgress } from "@/components/NavProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Analytics } from "@vercel/analytics/next";
+import { LeadSection } from "@/components/LeadSection";
 import { Splash } from "@/components/splash/Splash";
 import { site } from "@/config/site";
 import { headerNav } from "@/content/headerNav";
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader nav={headerNav} />
         <main id="content" className="flex-1">
           {children}
+          {/* The lead form closes every page; it stays put on page changes. */}
+          <LeadSection />
         </main>
         <SiteFooter />
         <JsonLd data={travelAgencyJsonLd} />

@@ -15,7 +15,7 @@ All pages are server components prerendered at build time (Cache Components). Ea
 | `/about`, `/reviews`, `/faq`, `/contacts` | `src/app/<name>/page.tsx` | |
 | `/embed/excursions` | `src/app/embed/excursions/route.ts` | bare page for the excursion showcase iframe |
 
-The layout (`src/app/layout.tsx`) holds the header, footer, intro splash and the agency's structured data.
+The layout (`src/app/layout.tsx`) holds the header, the lead form above the footer, the footer, intro splash and the agency's structured data.
 
 ## IT-Tour modules
 
@@ -42,7 +42,7 @@ Vercel previews they may show nothing: that is not a bug in the change. Two show
 
 ## Leads («Підібрати тур» form)
 
-`components/LeadForm.tsx` (in `LeadSection`, on the home page and /contacts, anchor `#zayavka`) → server action
+`components/LeadForm.tsx` (in `LeadSection`, above the footer of every page via `app/layout.tsx`, anchor `#zayavka`) → server action
 `src/leads/actions.ts`: checks (`validate.ts`, tested in `validate.test.ts`: phone, hidden field, time on screen),
 max 3 leads per address in 15 minutes, insert into the Neon table `leads`, then a Telegram message through
 siesta-bot with status buttons `lead:<id>:<status>`. The bot (`bot/src/leads.ts`) owns the table schema, sets the

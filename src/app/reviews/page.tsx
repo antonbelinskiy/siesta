@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { GoogleRating } from "@/components/GoogleRating";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
@@ -96,8 +95,6 @@ export default function ReviewsPage() {
           </a>
         </div>
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

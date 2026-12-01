@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
@@ -54,8 +53,6 @@ export default function FaqPage() {
           ))}
         </ul>
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

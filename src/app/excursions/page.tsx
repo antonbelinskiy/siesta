@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { ExcursionTours } from "@/components/ittour/ExcursionTours";
@@ -31,8 +30,6 @@ export default function ExcursionsPage() {
       >
         <ExcursionTours />
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

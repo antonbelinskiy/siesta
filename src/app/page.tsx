@@ -5,7 +5,6 @@ import { GiftCertificateTeaser } from "@/components/GiftCertificateTeaser";
 import { HeroSlider, type HeroSlide } from "@/components/HeroSlider";
 import { GoogleRating } from "@/components/GoogleRating";
 import { HotToursTeaser } from "@/components/HotToursTeaser";
-import { LeadSection } from "@/components/LeadSection";
 import { TourSearch } from "@/components/ittour/TourSearch";
 import { site } from "@/config/site";
 import { countries, getCountry } from "@/content/countries";
@@ -198,7 +197,6 @@ export default function Home() {
         </div>
       </section>
 
-      <LeadSection page="/" />
     </PageTransition>
   );
 }

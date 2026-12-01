@@ -24,7 +24,7 @@ Use the Tailwind classes, never raw colours.
 - Classes in `globals.css`: `.card`, `.eyebrow` (uppercase label; add `text-gold-700` on light, `text-gold-300` on
   navy), `.btn` + `.btn-primary` (gold), `.btn-secondary` (navy), `.btn-ghost` (outlined, on navy), `.btn-outline`
   (outlined, on light).
-- `PageHero` (navy title band of inner pages), `CtaBand` (closing call to action), `PageTransition` (wraps every page),
+- `PageHero` (navy title band of inner pages), `LeadSection` (lead form above the footer of every page, in the layout), `PageTransition` (wraps every page),
   `Reveal` (fades a block in on scroll; `as="li"`, `delay`), `SunLoader` (loading indicator), `Logo`.
 - Country parts in `src/components/countries/`.
 

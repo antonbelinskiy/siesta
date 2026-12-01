@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/CtaBand";
 import { CountryBreadcrumbs } from "@/components/countries/CountryBreadcrumbs";
 import { CountryGallery } from "@/components/countries/CountryGallery";
 import { CountryHero } from "@/components/countries/CountryHero";
@@ -198,8 +197,6 @@ export default async function CountryPage({ params }: Props) {
           ))}
         </ul>
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

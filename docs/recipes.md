@@ -32,7 +32,7 @@ Real reviews only (`docs/content.md`).
 
 ## Add a page
 
-1. `src/app/<name>/page.tsx`: `pageMetadata({ title, description, path })`, `PageTransition`, `PageHero`, `CtaBand`.
+1. `src/app/<name>/page.tsx`: `pageMetadata({ title, description, path })`, `PageTransition`, `PageHero`. The lead form above the footer comes from the layout.
 2. `src/app/sitemap.ts`.
 3. A link: the menu in `src/config/site.ts` `nav` only for main sections (the header has room for about 6), otherwise
    the footer (`src/components/SiteFooter.tsx`).

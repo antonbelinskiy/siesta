@@ -1,4 +1,3 @@
-import { LeadSection } from "@/components/LeadSection";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { breadcrumbJsonLd, JsonLd } from "../_seo/JsonLd";
@@ -98,10 +97,6 @@ export default function ContactsPage() {
           />
         </div>
       </section>
-
-      <div className="bg-cream-100">
-        <LeadSection page={PATH} />
-      </div>
     </PageTransition>
   );
 }

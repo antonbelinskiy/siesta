@@ -2,18 +2,14 @@ import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/config/site";
 
-type Props = {
-  /** Path of the page the section is on, e.g. "/" or "/contacts". */
-  page: string;
-};
-
 /**
- * "Підберемо тур за вас": the lead form with a short intro. Anchor: #zayavka.
+ * "Підберемо тур за вас": the lead form with a short intro, above the footer of
+ * every page (app/layout.tsx). Anchor: #zayavka.
  * Production shows it only once the lead settings are in Vercel (see
  * src/leads/actions.ts), so visitors never get a form that cannot send.
  * Vercel applies new env values on the next deploy.
  */
-export function LeadSection({ page }: Props) {
+export function LeadSection() {
   const { VERCEL_ENV, DATABASE_URL, TELEGRAM_BOT_TOKEN, LEADS_CHAT_IDS } = process.env;
   if (VERCEL_ENV === "production" && !(DATABASE_URL && TELEGRAM_BOT_TOKEN && LEADS_CHAT_IDS)) return null;
   return (
@@ -38,7 +34,7 @@ export function LeadSection({ page }: Props) {
             , ми на зв&rsquo;язку 24/7.
           </p>
         </div>
-        <LeadForm page={page} />
+        <LeadForm />
       </Reveal>
     </section>
   );

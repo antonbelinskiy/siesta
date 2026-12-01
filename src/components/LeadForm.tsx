@@ -3,11 +3,6 @@
 import { useActionState, useEffect, useId, useRef } from "react";
 import { submitLead, type LeadState } from "@/leads/actions";
 
-type Props = {
-  /** Page the form sits on; goes into the lead so the agency sees where it came from. */
-  page: string;
-};
-
 const field =
   "mt-2 block min-h-12 w-full rounded-button border border-slate-400 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-500 focus-visible:border-navy-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-navy-500";
 const label = "font-label text-sm font-bold text-navy-800";
@@ -16,8 +11,14 @@ const label = "font-label text-sm font-bold text-navy-800";
  * "Підібрати тур" request: name and phone are required, the rest helps the
  * manager prepare. Sent by the server action in src/leads/actions.ts.
  */
-export function LeadForm({ page }: Props) {
+export function LeadForm() {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
+  // The form sits in the layout and stays mounted across page changes, so the
+  // page it was sent from is read at send time.
+  const send = (form: FormData) => {
+    form.set("page", window.location.pathname);
+    action(form);
+  };
   const id = useId();
   // When the form appeared on screen; a form sent sooner than MIN_FILL_MS is
   // treated as spam. Written straight into the hidden field (no re-render), and
@@ -43,8 +44,7 @@ export function LeadForm({ page }: Props) {
   const errors = state.status === "invalid" ? state.errors : {};
   const values = state.status === "invalid" || state.status === "error" ? state.values : undefined;
   return (
-    <form action={action} className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-8" noValidate>
-      <input type="hidden" name="page" value={page} />
+    <form action={send} className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-8" noValidate>
       {/* No value prop: React would put it back on every render. */}
       <input type="hidden" name="shown_at" ref={shownAt} />
       {/* People never see this field; scripts that fill every input do. */}

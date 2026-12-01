@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { TourShowcases } from "@/components/ittour/TourShowcases";
@@ -31,8 +30,6 @@ export default function ToursPage() {
       >
         <TourShowcases />
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

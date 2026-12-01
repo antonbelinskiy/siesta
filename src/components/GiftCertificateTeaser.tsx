@@ -49,7 +49,7 @@ export function GiftCertificateTeaser() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-4">
-            {/* Scrolls to the lead form at the bottom of the home page (LeadSection). */}
+            {/* Scrolls to the lead form above the footer (LeadSection in the layout). */}
             <a href="#zayavka" className="btn btn-secondary">
               Замовити сертифікат
             </a>

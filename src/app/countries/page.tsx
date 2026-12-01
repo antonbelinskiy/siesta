@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { CountryCard } from "@/components/countries/CountryCard";
 import { countries } from "@/content/countries";
@@ -37,8 +36,6 @@ export default function CountriesPage() {
           ))}
         </ul>
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }

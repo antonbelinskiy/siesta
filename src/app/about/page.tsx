@@ -1,4 +1,3 @@
-import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { services } from "@/content/services";
@@ -98,8 +97,6 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
-
-      <CtaBand />
     </PageTransition>
   );
 }
