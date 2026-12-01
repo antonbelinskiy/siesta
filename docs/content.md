@@ -19,7 +19,8 @@ add it to `docs/company-info.md` too.
 | Countries: texts, facts, seasons, photos | `src/content/countries.ts` + `public/images/countries/<slug>/` |
 | Reviews (`/reviews`) | `reviews` array in `src/app/reviews/page.tsx` |
 | About page facts and text | `src/app/about/page.tsx` |
-| Home page sections | `src/app/page.tsx`, `src/components/HotToursTeaser.tsx` |
+| Home page sections | `src/app/page.tsx`, `src/components/HotToursTeaser.tsx`, `src/components/WeddingsTeaser.tsx` |
+| Wedding trips (`/weddings` and the home section): services, steps, photos | `src/content/weddings.ts` + `public/images/weddings/` |
 | Closing call to action on inner pages | `src/components/CtaBand.tsx` |
 | Page titles and descriptions for Google | `pageMetadata({...})` at the top of each `page.tsx` |
 | IT-Tour module ids | `src/config/ittour.ts` |

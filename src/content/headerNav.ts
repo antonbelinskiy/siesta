@@ -3,7 +3,7 @@ import { countries } from "./countries";
 
 // Tour showcase pages that share one «Тури» dropdown in the header, so the
 // desktop menu still fits in one row. The footer lists them one by one.
-const TOUR_PAGES = ["/tours", "/excursions"];
+const TOUR_PAGES = ["/tours", "/excursions", "/weddings"];
 
 /**
  * The header menu: the site menu, with the tour pages grouped under «Тури»

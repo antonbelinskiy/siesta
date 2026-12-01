@@ -38,6 +38,7 @@ export const nav: NavItem[] = [
   { label: "Пошук турів", href: "/#search" },
   { label: "Гарячі тури", href: "/tours" },
   { label: "Екскурсійні тури", href: "/excursions" },
+  { label: "Весільні подорожі", href: "/weddings" },
   { label: "Напрямки", href: "/countries" },
   { label: "Про нас", href: "/about" },
   { label: "Відгуки", href: "/reviews" },

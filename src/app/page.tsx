@@ -7,6 +7,7 @@ import { countries } from "@/content/countries";
 import { pageMetadata } from "./_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
+import { WeddingsTeaser } from "@/components/WeddingsTeaser";
 
 export const metadata = pageMetadata({
   title: "Туристична агенція «Сієста», Хмельницький — тури онлайн",
@@ -109,6 +110,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <WeddingsTeaser />
     </PageTransition>
   );
 }

@@ -7,6 +7,7 @@ const pages = [
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/tours", priority: 0.9, changeFrequency: "daily" },
   { path: "/excursions", priority: 0.8, changeFrequency: "daily" },
+  { path: "/weddings", priority: 0.7, changeFrequency: "monthly" },
   { path: "/countries", priority: 0.8, changeFrequency: "monthly" },
   ...countries.map(({ slug }) => ({
     path: `/countries/${slug}`,
