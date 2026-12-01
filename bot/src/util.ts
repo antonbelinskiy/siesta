@@ -50,7 +50,8 @@ export function commitTitle(request: string) {
 /* ---------- що дозволено агенту ---------- */
 export type Verdict = { ok: true } | { ok: false; reason: string };
 const FILE_TOOLS = new Set(["Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Glob", "Grep", "LS"]);
-const SAFE_TOOLS = new Set(["TodoWrite", "Task", "WebSearch", "WebFetch", "ToolSearch"]);
+/* mcp__siesta__download_image сам перевіряє адресу й шлях (images.ts) */
+const SAFE_TOOLS = new Set(["TodoWrite", "Task", "WebSearch", "WebFetch", "ToolSearch", "mcp__siesta__download_image"]);
 /** файли, яких агент не торкається навіть у межах репозиторію */
 const PRIVATE = [/(^|\/)\.git(\/|$)/, /(^|\/)\.env/, /^bot(\/|$)/, /(^|\/)\.vercel(\/|$)/];
 /** команди, які робить сам бот або які виходять за межі задачі */
@@ -103,6 +104,11 @@ export function describeTool(tool: string, input: Record<string, unknown>, works
     }
     case "TodoWrite":
       return "🗒 Планую кроки";
+    case "WebSearch":
+    case "WebFetch":
+      return "🌐 Шукаю в інтернеті";
+    case "mcp__siesta__download_image":
+      return `🖼 Завантажую фото ${rel(input.dest)}`;
     default:
       return null;
   }

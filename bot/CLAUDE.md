@@ -12,6 +12,10 @@ touch its service, user or files in `/srv/strength-bot` and `/srv/strength-diary
    no invented facts, never delete the site or its content). `canUseTool` → `checkTool` (`util.ts`) denies files
    outside the repo, `.env`, `.git`, `.vercel`, `bot/`, and bash with push/ssh/sudo/curl/vercel/gh or the bots'
    server folders. The agent ends its answer with `COMMIT: <message>`; `splitCommit` takes it out.
+   Photos: bash has no network, so the agent downloads images only through its own tool
+   `mcp__siesta__download_image` (`agent.ts`, checks in `images.ts`): https from Unsplash, Pexels or Wikimedia
+   Commons only (redirects too), a real JPEG/PNG/WebP up to 15 MB, saved only under `public/images/`; it returns
+   width and height for the code.
 3. `guardProblems()` (`guard.ts`) blocks the change before any push if a protected path disappears (`src`,
    `src/app`, `src/components`, `src/config`, `src/content`, `public/images`, `brand`, `docs`,
    `docs/company-info.md`, `CLAUDE.md`, `package.json`, `next.config.ts`), if more than 15 files are deleted, or if

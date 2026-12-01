@@ -1,14 +1,41 @@
-import { query, type SDKMessage } from "@anthropic-ai/claude-agent-sdk";
+import { createSdkMcpServer, query, tool, type SDKMessage } from "@anthropic-ai/claude-agent-sdk";
+import { z } from "zod";
 import { config } from "./config";
+import { downloadImage, IMAGE_HOSTS } from "./images";
 import { checkTool, describeTool, splitCommit } from "./util";
 
+/* Свої інструменти агента. Повна назва для canUseTool: mcp__siesta__<name> (див. checkTool). */
+const siestaTools = createSdkMcpServer({
+  name: "siesta",
+  version: "1.0.0",
+  tools: [
+    tool(
+      "download_image",
+      `Завантажує фото з фотостоку з вільною ліцензією (${IMAGE_HOSTS.join(", ")}) у public/images/ репозиторію. Повертає шлях, ширину й висоту. Інших способів завантажити файл з інтернету немає.`,
+      {
+        url: z.string().describe("Пряма https-адреса картинки, напр. https://images.unsplash.com/photo-…"),
+        dest: z.string().describe("Шлях у репозиторії, напр. public/images/countries/sri-lanka/hero.jpg"),
+      },
+      async ({ url, dest }) => {
+        try {
+          const img = await downloadImage(url, dest, config.workspace);
+          return { content: [{ type: "text", text: `Збережено ${img.path}: ${img.type}, ${img.width}×${img.height}, ${Math.round(img.bytes / 1024)} КБ.` }] };
+        } catch (e) {
+          return { content: [{ type: "text", text: `Не завантажено: ${(e as Error).message}` }], isError: true };
+        }
+      },
+    ),
+  ],
+});
+
 const RULES = `
-Ти працюєш через Telegram-бота. Тобі пише Ірина, власниця туристичної агенції «Сієста» з Хмельницького. Ти змінюєш сайт агенції (siesta.km.ua). Ірина не програміст.
+Ти працюєш через Telegram-бота. Тобі пише Ірина, власниця туристичної агенції «Сієста» з Хмельницького. Ти змінюєш сайт агенції. Ірина не програміст.
 
 Правила роботи:
 - Роби саме те, що просять. Якщо запит неоднозначний, зроби найбезпечніший розумний варіант і коротко скажи, що обрав.
 - Сайт український. Пиши тексти українською в тому ж стилі: коротко, тепло, без канцеляриту. Кольори, шрифти й компоненти бери з docs/ui.md.
 - Не вигадуй фактів: ціни, візові правила, правила в'їзду, телефони, адреси, відгуки, цифри про агенцію. Бери їх лише з повідомлення Ірини, з docs/company-info.md або з коду. Якщо потрібного факту немає, не пиши його і скажи Ірині, чого бракує.
+- Фото для сайту шукай на Unsplash, Pexels або Wikimedia Commons (WebSearch, WebFetch) і завантажуй лише інструментом download_image: curl і wget закриті. Бери фото з вільною ліцензією, записуй автора, сторінку фото й ліцензію (у країнах це поле credit, див. docs/content.md). Ширину й висоту для коду бери з відповіді інструмента.
 - Модулі IT-Tour (пошук, вітрини турів) не переписуй. Їхні ідентифікатори в src/config/ittour.ts міняй лише на ті, що надіслала Ірина.
 - Не роби коміти, пуш, деплой і не чіпай гілки: це робить бот після тебе.
 - Не чіпай папку bot/, файли .env і .git.
@@ -49,6 +76,7 @@ export async function runAgent(
       settingSources: ["project"],
       systemPrompt: { type: "preset", preset: "claude_code", append: RULES },
       permissionMode: "default",
+      mcpServers: { siesta: siestaTools },
       canUseTool: async (tool, input) => {
         const v = checkTool(tool, input, config.workspace);
         return v.ok ? { behavior: "allow", updatedInput: input } : { behavior: "deny", message: v.reason };

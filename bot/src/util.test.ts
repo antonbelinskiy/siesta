@@ -57,7 +57,16 @@ describe("checkTool", () => {
     for (const c of ["npm run check", "npm run build", "npm install clsx", "npx next build", "git status", "git diff", "ls src", "npx tsc --noEmit"])
       expect(checkTool("Bash", { command: c }, W).ok, c).toBe(true);
   });
-  it("denies unknown tools", () => expect(checkTool("KillShell", {}, W).ok).toBe(false));
+  it("denies unknown tools", () => {
+    expect(checkTool("KillShell", {}, W).ok).toBe(false);
+    expect(checkTool("mcp__other__download_image", {}, W).ok).toBe(false);
+  });
+  it("allows the image download tool, which checks its own input", () =>
+    expect(checkTool("mcp__siesta__download_image", { url: "https://images.unsplash.com/photo-1", dest: "public/images/a.jpg" }, W).ok).toBe(true));
+  it("still blocks downloading through bash", () => {
+    for (const c of ["curl -o public/images/a.jpg https://images.unsplash.com/photo-1", "wget https://images.unsplash.com/photo-1"])
+      expect(checkTool("Bash", { command: c }, W).ok, c).toBe(false);
+  });
 });
 
 describe("splitCommit", () => {
