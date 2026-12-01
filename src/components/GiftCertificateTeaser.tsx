@@ -63,7 +63,7 @@ export function GiftCertificateTeaser() {
         <Reveal delay={120}>
           <div
             aria-hidden
-            className="gift-card relative isolate mx-auto aspect-[16/10] w-full max-w-md rotate-[-2deg] overflow-hidden rounded-panel bg-navy-900 p-2 shadow-panel"
+            className="gift-card relative isolate mx-auto aspect-[16/10] w-full max-w-md overflow-hidden rounded-panel bg-navy-900 p-2 shadow-panel"
           >
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(110%_120%_at_100%_0%,var(--color-navy-700)_0%,var(--color-navy-800)_45%,var(--color-navy-900)_100%)]" />
             <div className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-gold-500/20 blur-3xl" />

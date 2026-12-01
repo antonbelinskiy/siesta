@@ -530,16 +530,14 @@ html[data-navigating] {
 
 /* ---- Gift certificate (components/GiftCertificateTeaser.tsx) ---------
    A band of light glides across the card every few seconds, small gold
-   sparkles twinkle, and the card straightens and lifts under the pointer. */
+   sparkles twinkle, and the card lifts under the pointer. */
 .gift-card {
   transition:
-    rotate 500ms var(--motion-ease),
     translate 500ms var(--motion-ease),
     box-shadow 500ms var(--motion-ease);
 }
 
 .gift-card:hover {
-  rotate: 0deg;
   translate: 0 -6px;
 }
 
@@ -680,7 +678,6 @@ html[data-navigating] {
   }
 
   .gift-card:hover {
-    rotate: -2deg;
     translate: none;
   }
 }
