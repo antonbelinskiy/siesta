@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CountryCard } from "@/components/countries/CountryCard";
+import { GiftCertificateTeaser } from "@/components/GiftCertificateTeaser";
 import { HotToursTeaser } from "@/components/HotToursTeaser";
 import { TourSearch } from "@/components/ittour/TourSearch";
 import { site } from "@/config/site";
@@ -75,6 +76,8 @@ export default function Home() {
       <WeddingsTeaser />
 
       <HotToursTeaser />
+
+      <GiftCertificateTeaser />
 
       <section aria-labelledby="countries-title" className="bg-cream-100">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
