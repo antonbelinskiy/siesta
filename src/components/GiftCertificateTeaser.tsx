@@ -19,7 +19,7 @@ export function GiftCertificateTeaser() {
       aria-labelledby="certificate-title"
       className="scroll-mt-24"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-4 sm:px-8 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-4 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <p className="eyebrow text-gold-700">Подарунковий сертифікат</p>
           <h2

@@ -75,9 +75,9 @@ export default function Home() {
 
       <WeddingsTeaser />
 
-      <HotToursTeaser />
-
       <GiftCertificateTeaser />
+
+      <HotToursTeaser />
 
       <section aria-labelledby="countries-title" className="bg-cream-100">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
