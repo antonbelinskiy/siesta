@@ -4,7 +4,7 @@ import {
 } from "@/config/ittour";
 
 // A bare HTML page that holds only IT-Tour's excursion-tours showcase. The
-// /tours page shows it in an <iframe> (components/ittour/ExcursionTours.tsx).
+// /excursions page shows it in an <iframe> (components/ittour/ExcursionTours.tsx).
 //
 // Why a separate document: this showcase and the hot-tours showcase each load
 // their own jQuery into the same global, `jqHT`. On one page the second to load
@@ -34,7 +34,7 @@ const html = `<!doctype html>
 <title>Екскурсійні тури</title>
 <style>
   html, body { margin: 0; background: transparent; }
-  /* The /tours page has its own heading; the module's title is set in the cabinet. */
+  /* The /excursions page has its own heading; the module's title is set in the cabinet. */
   #showcase_hiketour_v2_showcase_module .itt_hs_name { display: none !important; }
   /* Filter bar, scrollbar thumb and details button are light blue by default. */
   #showcase_hiketour_v2_showcase_module .ittHS_HT_wrap.itt_bg_color,

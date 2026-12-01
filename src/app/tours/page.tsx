@@ -8,13 +8,13 @@ import { pageMetadata } from "../_seo/metadata";
 const PATH = "/tours";
 
 export const metadata = pageMetadata({
-  title: "Гарячі та екскурсійні тури — «Сієста», Хмельницький",
+  title: "Гарячі тури — «Сієста», Хмельницький",
   description:
-    "Гарячі тури з вильотом найближчими днями та екскурсійні тури від туристичної агенції «Сієста» у Хмельницькому. Ціни оновлюються автоматично.",
+    "Гарячі тури з вильотом найближчими днями від туристичної агенції «Сієста» у Хмельницькому. Ціни оновлюються автоматично.",
   path: PATH,
 });
 
-/** IT-Tour showcases: hot deals and excursion tours, in tabs. */
+/** IT-Tour showcases: hot deals (excursion tours have their own page). */
 export default function ToursPage() {
   return (
     <PageTransition>
@@ -22,7 +22,7 @@ export default function ToursPage() {
       <PageHero
         eyebrow="Гарячі тури"
         title="Тури за найкращими цінами зараз"
-        lead="Вильоти найближчими днями та екскурсійні тури. Ціни оновлюються автоматично; оберіть тур — і ми все оформимо."
+        lead="Вильоти найближчими днями. Ціни оновлюються автоматично; оберіть тур — і ми все оформимо."
       />
 
       <section

@@ -2,7 +2,6 @@
 
 import { type ComponentType, type KeyboardEvent, useRef, useState } from "react";
 import { ITTOUR_MIN_PRICES_ACTIVE } from "@/config/ittour";
-import { ExcursionTours } from "./ExcursionTours";
 import { HotTours } from "./HotTours";
 import { MinPrices } from "./MinPrices";
 
@@ -15,7 +14,7 @@ type Tab = {
 const ALL_TABS: Tab[] = [
   { id: "hot", label: "Гарячі тури", Module: HotTours },
   { id: "min-prices", label: "Мінімальні ціни", Module: MinPrices },
-  { id: "excursions", label: "Екскурсійні тури", Module: ExcursionTours },
+  // Excursion tours have their own page, /excursions.
 ];
 
 const TABS = ALL_TABS.filter(
@@ -52,6 +51,12 @@ export function TourShowcases() {
     select(next.id);
     tabRefs.current[next.id]?.focus();
   };
+
+  // A single showcase needs no tabs.
+  if (TABS.length === 1) {
+    const [{ Module }] = TABS;
+    return <Module />;
+  }
 
   return (
     <div>

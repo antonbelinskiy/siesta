@@ -8,7 +8,8 @@ All pages are server components prerendered at build time (Cache Components). Ea
 | Path | File | What |
 |---|---|---|
 | `/` | `src/app/page.tsx` | hero, IT-Tour search, hot tours teaser, destinations |
-| `/tours` | `src/app/tours/page.tsx` | IT-Tour showcases: hot tours, excursion tours |
+| `/tours` | `src/app/tours/page.tsx` | IT-Tour showcases: hot tours (min prices tab when active) |
+| `/excursions` | `src/app/excursions/page.tsx` | IT-Tour excursion-tours showcase (iframe of `/embed/excursions`) |
 | `/countries`, `/countries/<slug>` | `src/app/countries/` | destinations from `src/content/countries.ts` |
 | `/about`, `/reviews`, `/faq`, `/contacts` | `src/app/<name>/page.tsx` | |
 | `/embed/excursions` | `src/app/embed/excursions/route.ts` | bare page for the excursion showcase iframe |

@@ -18,7 +18,7 @@ Read the one that matches the task before changing code:
 
 ## Map
 
-- `src/app/` — pages: home `page.tsx`, `tours/`, `countries/` + `countries/[slug]/`, `about/`, `reviews/`, `faq/`,
+- `src/app/` — pages: home `page.tsx`, `tours/`, `excursions/`, `countries/` + `countries/[slug]/`, `about/`, `reviews/`, `faq/`,
   `contacts/`; SEO in `_seo/`, `sitemap.ts`, `robots.ts`, `llms.txt/`; IT-Tour iframe page in `embed/excursions/`.
 - `src/config/site.ts` — name, address, phones, email, socials, menu. `src/config/ittour.ts` — IT-Tour module ids.
 - `src/content/` — countries (`countries.ts`), services, FAQ, header menu.

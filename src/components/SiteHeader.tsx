@@ -13,9 +13,12 @@ const [mainPhone] = site.phones;
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300";
 
-/** A section's menu item stays lit on its sub-pages, e.g. /countries/turkey. */
-function isActive(href: string, pathname: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+/** A section's menu item stays lit on its sub-pages, e.g. /countries/turkey,
+    and a dropdown on any page it lists. */
+function isActive(item: NavItem, pathname: string) {
+  return [item, ...(item.children ?? [])].some(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  );
 }
 
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
@@ -53,7 +56,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
         <nav aria-label="Головне меню" className="hidden lg:block">
           <ul className="flex items-center gap-7 font-label text-sm font-semibold">
             {nav.map((item) => {
-              const active = isActive(item.href, pathname);
+              const active = isActive(item, pathname);
               if (item.children) {
                 return (
                   <NavDropdown
@@ -139,7 +142,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
       >
         <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
           {nav.map((item, index) => {
-            const active = isActive(item.href, pathname);
+            const active = isActive(item, pathname);
             if (item.children) {
               return (
                 <MobileNavDropdown
