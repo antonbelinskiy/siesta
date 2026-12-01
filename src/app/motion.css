@@ -304,6 +304,77 @@
 }
 
 /* ---- Less motion ------------------------------------------------------- */
+/* ---- Gift certificate (components/GiftCertificateTeaser.tsx) ---------
+   A band of light glides across the card every few seconds, small gold
+   sparkles twinkle, and the card straightens and lifts under the pointer. */
+.gift-card {
+  transition:
+    rotate 500ms var(--motion-ease),
+    translate 500ms var(--motion-ease),
+    box-shadow 500ms var(--motion-ease);
+}
+
+.gift-card:hover {
+  rotate: 0deg;
+  translate: 0 -6px;
+}
+
+.gift-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in oklab, var(--color-gold-200) 35%, transparent) 47%,
+    rgb(255 255 255 / 0.45) 50%,
+    color-mix(in oklab, var(--color-gold-200) 35%, transparent) 53%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0;
+  mix-blend-mode: screen;
+  animation: gift-shine 5s ease-in-out 1s infinite;
+}
+
+@keyframes gift-shine {
+  0% {
+    background-position: 150% 0;
+  }
+  35%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+.gift-sparkle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: 14px;
+  aspect-ratio: 1;
+  background: var(--color-gold-200);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: gift-sparkle 3.2s ease-in-out infinite;
+}
+
+@keyframes gift-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    rotate: 90deg;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-panel,
   .nav-panel[data-open="true"],
@@ -336,7 +407,18 @@
   .splash-sun,
   .splash-ray,
   .splash-wave,
-  .splash-word {
+  .splash-word,
+  .gift-shine,
+  .gift-sparkle {
     animation: none;
+  }
+
+  .gift-card {
+    transition-duration: 0s !important;
+  }
+
+  .gift-card:hover {
+    rotate: -2deg;
+    translate: none;
   }
 }

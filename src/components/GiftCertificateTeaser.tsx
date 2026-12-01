@@ -11,6 +11,13 @@ const perks = [
   "Без терміну дії",
 ];
 
+// Where the gold sparkles twinkle on the drawn certificate.
+const sparkles = [
+  { className: "right-[14%] top-[18%]", delay: "0s" },
+  { className: "right-[30%] top-[46%]", delay: "1.1s" },
+  { className: "bottom-[24%] left-[10%]", delay: "2.2s" },
+];
+
 /** Home page section about gift certificates. */
 export function GiftCertificateTeaser() {
   return (
@@ -59,10 +66,18 @@ export function GiftCertificateTeaser() {
         <Reveal delay={120}>
           <div
             aria-hidden
-            className="relative isolate mx-auto aspect-[16/10] w-full max-w-md -rotate-2 overflow-hidden rounded-panel bg-navy-900 p-2 shadow-panel"
+            className="gift-card relative isolate mx-auto aspect-[16/10] w-full max-w-md rotate-[-2deg] overflow-hidden rounded-panel bg-navy-900 p-2 shadow-panel"
           >
             <div className="absolute inset-0 -z-10 bg-[radial-gradient(110%_120%_at_100%_0%,var(--color-navy-700)_0%,var(--color-navy-800)_45%,var(--color-navy-900)_100%)]" />
             <div className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-gold-500/20 blur-3xl" />
+            <span className="gift-shine" />
+            {sparkles.map((sparkle) => (
+              <span
+                key={sparkle.className}
+                className={`gift-sparkle ${sparkle.className}`}
+                style={{ animationDelay: sparkle.delay }}
+              />
+            ))}
             <div className="flex h-full flex-col justify-between rounded-card border border-gold-500/60 p-5 sm:p-7">
               <LogoHorizontal className="h-7 w-auto self-start text-gold-300 sm:h-8" />
               <div>
