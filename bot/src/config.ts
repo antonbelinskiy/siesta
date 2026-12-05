@@ -27,6 +27,11 @@ export const config = {
   transcribeModel: process.env.OPENAI_TRANSCRIBE_MODEL || "gpt-transcribe",
   /** база заявок з сайту (leads.ts); без неї кнопки й /zayavky кажуть, що заявки не налаштовані */
   databaseUrl: process.env.DATABASE_URL || "",
+  /** зведення з Search Console (gsc.ts): ключ сервісного акаунта, ресурс, кому щопонеділка */
+  gscKeyFile: process.env.GSC_KEY_FILE || "/srv/siesta-bot/gsc-key.json",
+  gscSite: process.env.GSC_SITE || "https://siestakhm.com/",
+  seoChatIds: parseIds(process.env.SEO_CHAT_IDS),
+  seoStateFile: process.env.SEO_STATE_FILE || "/srv/siesta-bot/seo.json",
 };
 // ANTHROPIC_API_KEY читає сам Agent SDK із середовища
 need("ANTHROPIC_API_KEY");

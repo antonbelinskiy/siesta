@@ -7,6 +7,7 @@ import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChange
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
 import { transcribe, voiceProblem } from "./voice";
 import { leadSummary, leadsDb, statusLine as leadStatusLine, STATUSES, withStatus, type LeadStatus } from "./leads";
+import { digestDue, digestText, fetchWeek, weekKey } from "./gsc";
 
 /* ---------- стан: одна задача за раз, переживає перезапуск ---------- */
 type State = {
@@ -67,7 +68,7 @@ bot.command("start", (ctx) =>
       "Можна надсилати скріншоти: підпис до фото стане завданням, кілька фото альбомом підуть разом.",
       "Можна надиктувати голосове: я покажу, що почув, і візьмуся до роботи після кнопки <b>«Виконати»</b>.",
       "Поки превью відкрите, наступні повідомлення доповнюють ту саму зміну.",
-      "/status: що зараз відбувається · /stop: зупинити роботу · /zayavky: заявки з сайту",
+      "/status: що зараз відбувається · /stop: зупинити роботу · /zayavky: заявки з сайту · /seo: Google за тиждень",
     ].join("\n"),
     HTML,
   ),
@@ -147,6 +148,37 @@ bot.command("zayavky", async (ctx) => {
   ].filter(Boolean);
   return ctx.reply(clip(parts.join("\n\n—\n\n")), HTML);
 });
+
+/* ---------- Google Search Console: /seo і щопонеділка (gsc.ts) ---------- */
+const gscReady = () => fs.existsSync(config.gscKeyFile);
+async function seoDigest() {
+  return digestText(await fetchWeek(config.gscKeyFile, config.gscSite));
+}
+bot.command("seo", async (ctx) => {
+  if (!gscReady()) return ctx.reply("Зведення з Google ще не налаштоване.");
+  const msg = await ctx.reply("📈 Збираю дані з Google…");
+  try {
+    await ctx.api.editMessageText(msg.chat.id, msg.message_id, clip(await seoDigest()), { link_preview_options: { is_disabled: true } });
+  } catch (e) {
+    console.error("seo", (e as Error).message);
+    await ctx.api.editMessageText(msg.chat.id, msg.message_id, `⚠️ ${clip((e as Error).message, 500)}`);
+  }
+});
+
+/** щотижневе зведення тим, хто в SEO_CHAT_IDS; позначку «вже надіслано» тримаємо у файлі */
+async function weeklySeo() {
+  if (!config.seoChatIds.size || !gscReady()) return;
+  let last: string | null = null;
+  try {
+    last = (JSON.parse(fs.readFileSync(config.seoStateFile, "utf8")) as { week?: string }).week ?? null;
+  } catch {}
+  const now = new Date();
+  if (!digestDue(now, last)) return;
+  const text = clip(await seoDigest());
+  for (const chat of config.seoChatIds) await bot.api.sendMessage(chat, text, { link_preview_options: { is_disabled: true } }).catch((e) => console.error("seo send", e.message));
+  fs.writeFileSync(config.seoStateFile, JSON.stringify({ week: weekKey(now) }));
+}
+setInterval(() => void weeklySeo().catch((e) => console.error("seo weekly", (e as Error).message)), 15 * 60_000);
 
 bot.on("message:text", async (ctx) => {
   const text = ctx.message.text.trim();
@@ -424,6 +456,7 @@ await bot.api.setMyCommands([
   { command: "status", description: "Що зараз відбувається" },
   { command: "stop", description: "Зупинити роботу" },
   { command: "zayavky", description: "Заявки з сайту" },
+  { command: "seo", description: "Google за тиждень" },
 ]);
 if (leads) await leads.ensureSchema().then(() => console.log("leads: таблиця готова"), (e) => console.error("leads: схема", e));
 console.log(`siesta-bot: старт, дозволені ${[...config.allowed].join(", ")}`);

@@ -46,6 +46,15 @@ start (`DATABASE_URL` in `.env`, the same database as in Vercel), sets the statu
 chat (`tg_messages`), and `/zayavky` lists new and recent leads. Only `ALLOWED_USER_IDS` can press the buttons, so
 every id in `LEADS_CHAT_IDS` must be in it. The guard blocks data-deleting lines and removal of `src/leads`.
 
+## Search Console digest
+
+`src/gsc.ts` signs a JWT with the service account key (`GSC_KEY_FILE`, `/srv/siesta-bot/gsc-key.json`, 600, outside
+the repo; the Google Cloud project is `siesta-seo-bot`, the account `siesta-bot-gsc@siesta-seo-bot.iam.gserviceaccount.com`
+with "Restricted" access in Search Console) and reads the Search Analytics API for `GSC_SITE`. `/seo` shows the last
+7 days with data (ending 3 days ago) against the 7 before: totals, top queries with their pages, risers, and pages
+near the top without clicks. Every Monday from 10:00 Kyiv the same goes to `SEO_CHAT_IDS`; `/srv/siesta-bot/seo.json`
+remembers the week it was sent.
+
 ## Files
 
 `src/main.ts` Telegram handlers and the task flow · `src/agent.ts` Agent SDK call and the agent's rules ·
