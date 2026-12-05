@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
@@ -63,6 +64,16 @@ export default function WeddingsPage() {
               <p>
                 Вам залишиться тільки сказати «так» і насолоджуватися часом
                 удвох.
+              </p>
+              <p>
+                Мрієте про острів для медового місяця? Подивіться, яким буває{" "}
+                <Link
+                  href="/countries/mauritius"
+                  className="font-semibold text-navy-600 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
+                >
+                  відпочинок на Маврикії
+                </Link>
+                : тихі лагуни, гори й кольорові піски.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
