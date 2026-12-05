@@ -182,13 +182,20 @@ export default function Home() {
                   className="font-semibold text-navy-600 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
                 >
                   відпочинок у Болгарії
-                </Link>{" "}
-                чи{" "}
+                </Link>
+                ,{" "}
                 <Link
                   href="/countries/mauritius"
                   className="font-semibold text-navy-600 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
                 >
                   на Маврикії
+                </Link>{" "}
+                чи{" "}
+                <Link
+                  href="/countries/hainan"
+                  className="font-semibold text-navy-600 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
+                >
+                  на Хайнані
                 </Link>
                 : курорти, погода по місяцях і дорога з Хмельницького.
               </p>
