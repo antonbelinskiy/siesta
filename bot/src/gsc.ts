@@ -49,10 +49,10 @@ const shift = (d: Date, days: number) => new Date(d.getTime() + days * 864e5);
 
 /**
  * Останні 7 днів з даними та 7 днів перед ними. Search Console віддає дані із запізненням
- * близько двох діб, тож тиждень закінчується три дні тому.
+ * близько двох діб, тож тиждень закінчується позавчора.
  */
 export function weekWindows(now = new Date()): { current: Window; previous: Window } {
-  const end = shift(now, -3);
+  const end = shift(now, -2);
   return {
     current: { start: day(shift(end, -6)), end: day(end) },
     previous: { start: day(shift(end, -13)), end: day(shift(end, -7)) },
@@ -88,6 +88,14 @@ export async function fetchWeek(keyFile: string, site: string, now = new Date())
 
 /* ---------- текст зведення ---------- */
 const num = (n: number) => Math.round(n).toLocaleString("uk-UA");
+/** "1 показ", "3 покази", "5 показів" */
+export function shows(n: number) {
+  const v = Math.round(n);
+  const ten = v % 10;
+  const hundred = v % 100;
+  const word = ten === 1 && hundred !== 11 ? "показ" : ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) ? "покази" : "показів";
+  return `${num(v)} ${word}`;
+}
 const pos = (n: number) => n.toFixed(1).replace(".", ",");
 const dm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 const delta = (now: number, before: number) => (before ? ` (${now >= before ? "+" : "−"}${num(Math.abs(now - before))})` : now ? " (нове)" : "");
@@ -115,7 +123,7 @@ export function digestText(d: WeekData, limit = 8): string {
   const top = [...rows].sort((a, b) => b.impressions - a.impressions).slice(0, limit);
   lines.push("", "Найчастіші запити:");
   for (const r of top)
-    lines.push(`• ${r.keys[0]} — ${num(r.impressions)} показів, кліків ${num(r.clicks)}, поз. ${pos(r.position)} → ${path(r.keys[1])}`);
+    lines.push(`• ${r.keys[0]} — ${shows(r.impressions)}, кліків ${num(r.clicks)}, поз. ${pos(r.position)} → ${path(r.keys[1])}`);
 
   const rising = rows
     .map((r) => ({ r, gain: r.impressions - (prevImpr.get(r.keys.join("\u0000")) ?? 0) }))
@@ -124,7 +132,7 @@ export function digestText(d: WeekData, limit = 8): string {
     .slice(0, 5);
   if (rising.length) {
     lines.push("", "Зросли за тиждень:");
-    for (const { r, gain } of rising) lines.push(`• ${r.keys[0]} +${num(gain)} показів → ${path(r.keys[1])}`);
+    for (const { r, gain } of rising) lines.push(`• ${r.keys[0]} +${shows(gain)} → ${path(r.keys[1])}`);
   }
 
   // Видно в Google, але не клікають: кандидати поліпшити заголовок чи текст сторінки.
@@ -134,7 +142,7 @@ export function digestText(d: WeekData, limit = 8): string {
     .slice(0, 5);
   if (close.length) {
     lines.push("", "Майже в топі, але без кліків (варто підтягнути сторінку):");
-    for (const r of close) lines.push(`• ${r.keys[0]} — поз. ${pos(r.position)}, ${num(r.impressions)} показів → ${path(r.keys[1])}`);
+    for (const r of close) lines.push(`• ${r.keys[0]} — поз. ${pos(r.position)}, ${shows(r.impressions)} → ${path(r.keys[1])}`);
   }
   return lines.join("\n");
 }

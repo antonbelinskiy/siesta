@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { digestDue, digestText, signedJwt, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
+import { digestDue, digestText, shows, signedJwt, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
 
 describe("signedJwt", () => {
   it("is an RS256 token for the read-only Search Console scope, verifiable with the public key", () => {
@@ -17,10 +17,10 @@ describe("signedJwt", () => {
 });
 
 describe("weekWindows", () => {
-  it("ends three days ago (Search Console lags) and compares with the week before", () => {
+  it("ends two days ago (Search Console lags) and compares with the week before", () => {
     expect(weekWindows(new Date("2026-12-07T09:00:00Z"))).toEqual({
-      current: { start: "2026-11-28", end: "2026-12-04" },
-      previous: { start: "2026-11-21", end: "2026-11-27" },
+      current: { start: "2026-11-29", end: "2026-12-05" },
+      previous: { start: "2026-11-22", end: "2026-11-28" },
     });
   });
 });
@@ -46,6 +46,12 @@ const row = (query: string, page: string, impressions: number, clicks: number, p
   clicks,
   ctr: impressions ? clicks / impressions : 0,
   position,
+});
+
+describe("shows", () => {
+  it("uses the right Ukrainian plural", () => {
+    expect([1, 3, 5, 11, 21, 22, 112, 1004].map(shows)).toEqual(["1 показ", "3 покази", "5 показів", "11 показів", "21 показ", "22 покази", "112 показів", "1\u00a0004 покази"]);
+  });
 });
 
 describe("digestText", () => {
