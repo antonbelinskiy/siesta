@@ -35,9 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = getCountry(slug);
   if (!country) return {};
 
+  // People reach these pages with one-word searches ("болгарія", "маврикій")
+  // while choosing where to go, so the snippet offers a tour, not just facts.
   const base = pageMetadata({
-    title: `Відпочинок ${country.nameIn}: факти, сезон, фото — «Сієста»`,
-    description: `${country.hook}. Цікаві факти про ${country.nameAbout}, сильні сторони відпочинку та найкращий сезон.`,
+    title: `Відпочинок ${country.nameIn}: тури з Хмельницького, сезон — «Сієста»`,
+    description: `${country.hook}. Коли краще їхати, факти й фото. Підберемо тур ${country.nameIn} під ваші дати та бюджет — «Сієста», Хмельницький.`,
     path: `/countries/${country.slug}`,
   });
 

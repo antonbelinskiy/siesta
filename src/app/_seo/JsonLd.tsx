@@ -42,7 +42,8 @@ export const travelAgencyJsonLd = {
   "@type": "TravelAgency",
   "@id": ORGANIZATION_ID,
   name: site.name,
-  alternateName: ["SIESTA TRAVEL", `Туристична агенція «${site.name}»`],
+  // "Сиеста" is the agency's Facebook name (docs/company-info.md); people search it in Russian too.
+  alternateName: ["SIESTA TRAVEL", `Туристична агенція «${site.name}»`, "Сиеста"],
   slogan: site.slogan,
   description: site.description,
   // Search engines and AI assistants mix it up with same-name agencies.

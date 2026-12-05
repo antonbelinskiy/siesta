@@ -44,7 +44,7 @@ Vercel previews they may show nothing: that is not a bug in the change. Two show
 
 `components/LeadForm.tsx` (in `LeadSection`, above the footer of every page via `app/layout.tsx`, anchor `#zayavka`) → server action
 `src/leads/actions.ts`: checks (`validate.ts`, tested in `validate.test.ts`: phone, hidden field, time on screen),
-max 3 leads per address in 15 minutes, insert into the Neon table `leads`, then a Telegram message through
+max 3 leads per address in 15 minutes (on a country page the destination field is already filled with the country), insert into the Neon table `leads`, then a Telegram message through
 siesta-bot with status buttons `lead:<id>:<status>`. The bot (`bot/src/leads.ts`) owns the table schema, sets the
 status and shows `/zayavky`. Leads are customer data: never delete them or change how they are stored.
 

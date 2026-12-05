@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useId, useRef } from "react";
 import { submitLead, type LeadState } from "@/leads/actions";
 
@@ -11,7 +12,14 @@ const label = "font-label text-sm font-bold text-navy-800";
  * "Підібрати тур" request: name and phone are required, the rest helps the
  * manager prepare. Sent by the server action in src/leads/actions.ts.
  */
-export function LeadForm() {
+type Props = {
+  /** Page path → destination to fill in on that page, e.g. "/countries/mauritius" → "Маврикій". */
+  destinations: Record<string, string>;
+};
+
+export function LeadForm({ destinations }: Props) {
+  // The form lives in the layout: the path changes under it on every page change.
+  const pathname = usePathname();
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { status: "idle" });
   // The form sits in the layout and stays mounted across page changes, so the
   // page it was sent from is read at send time.
@@ -103,7 +111,7 @@ export function LeadForm() {
         <label htmlFor={`${id}-destination`} className={label}>
           Куди хочете поїхати
         </label>
-        <input id={`${id}-destination`} name="destination" defaultValue={values?.destination} maxLength={120} placeholder="Наприклад, Єгипет" className={field} />
+        <input id={`${id}-destination`} name="destination" defaultValue={values?.destination ?? destinations[pathname] ?? ""} maxLength={120} placeholder="Наприклад, Єгипет" className={field} />
       </div>
 
       <div>

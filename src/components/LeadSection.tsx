@@ -1,6 +1,10 @@
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/config/site";
+import { countries } from "@/content/countries";
+
+// On a country page the form already says where to: "/countries/mauritius" → "Маврикій".
+const destinations = Object.fromEntries(countries.map((c) => [`/countries/${c.slug}`, c.name]));
 
 /**
  * "Підберемо тур за вас": the lead form with a short intro, above the footer of
@@ -34,7 +38,7 @@ export function LeadSection() {
             , ми на зв&rsquo;язку 24/7.
           </p>
         </div>
-        <LeadForm />
+        <LeadForm destinations={destinations} />
       </Reveal>
     </section>
   );
