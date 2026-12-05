@@ -106,8 +106,13 @@ describe("suggestions", () => {
     expect(list[0].prompt).toContain("без цін, візових правил");
   });
 
+  it("leaves brand searches to the Google profile and links", () => {
+    for (const q of ["сієста", "сиеста туроператор", "siesta", "ішуіеф", "cbtcnf", "садиба сієста"])
+      expect(suggestions(week([row(q, "/", 40, 0, 9)])), q).toEqual([]);
+  });
+
   it("asks for a better title when a page is high but rarely clicked", () => {
-    const [s] = suggestions(week([row("сиеста туроператор", "/", 40, 0, 2.8)]));
+    const [s] = suggestions(week([row("тури хмельницький", "/", 40, 0, 2.8)]));
     expect(s.title).toBe("Заголовок і опис /: високо (поз. 2,8), але рідко клікають");
     expect(s.prompt).toContain("title і description");
   });

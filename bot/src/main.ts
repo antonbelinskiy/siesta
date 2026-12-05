@@ -228,8 +228,12 @@ async function weeklySeo() {
   for (const chat of config.seoChatIds)
     await bot.api.sendMessage(chat, text, { link_preview_options: { is_disabled: true }, reply_markup: keyboard }).catch((e) => console.error("seo send", e.message));
   fs.writeFileSync(config.seoStateFile, JSON.stringify({ week: weekKey(now) }));
+  console.log(`seo: зведення надіслано (${[...config.seoChatIds].join(", ")})`);
 }
-setInterval(() => void weeklySeo().catch((e) => console.error("seo weekly", (e as Error).message)), 15 * 60_000);
+const runWeeklySeo = () => void weeklySeo().catch((e) => console.error("seo weekly", (e as Error).message));
+// перша перевірка через хвилину після старту, далі кожні 15 хвилин
+setTimeout(runWeeklySeo, 60_000);
+setInterval(runWeeklySeo, 15 * 60_000);
 
 bot.on("message:text", async (ctx) => {
   const text = ctx.message.text.trim();

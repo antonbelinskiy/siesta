@@ -155,6 +155,12 @@ export type Suggestion = {
   prompt: string;
 };
 
+/**
+ * Запити за назвою агентства, разом із набраними не в тій розкладці («ішуіеф», «cbtcnf»).
+ * Їх покращують профіль у Google і посилання, а не тексти сторінок, тож завдань для них немає.
+ */
+export const BRAND = /si[eе]st|сі[єе]ст|сиест|сієст|ішуіеф|cbtcnf/i;
+
 const RULES_FOR_SEO = [
   "Пиши лише перевірені факти, які не застаріють: без цін, візових правил, розкладів і обіцянок.",
   "Тексти українською, у стилі сайту. Не змінюй інших сторінок, окрім посилань на цю.",
@@ -169,7 +175,7 @@ const RULES_FOR_SEO = [
 export function suggestions(d: WeekData, max = 3): Suggestion[] {
   const [rows] = d.queries;
   const byPage = new Map<string, Row[]>();
-  for (const r of rows) byPage.set(r.keys[1], [...(byPage.get(r.keys[1]) ?? []), r]);
+  for (const r of rows) if (!BRAND.test(r.keys[0])) byPage.set(r.keys[1], [...(byPage.get(r.keys[1]) ?? []), r]);
   const period = `${dm(d.current.start)}–${dm(d.current.end)}`;
 
   const pages = [...byPage.entries()]
