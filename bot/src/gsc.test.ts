@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { digestDue, digestText, shows, signedJwt, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
+import { digestDue, digestText, shows, signedJwt, suggestions, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
 
 describe("signedJwt", () => {
   it("is an RS256 token for the read-only Search Console scope, verifiable with the public key", () => {
@@ -82,5 +82,39 @@ describe("digestText", () => {
   it("says so when there is nothing yet", () => {
     const empty: WeekData = { ...data, totals: [null, null], queries: [[], []] };
     expect(digestText(empty)).toBe("📈 Google, 28.11–04.12\nКліки: 0 · покази: 0\n\nЗа тиждень запитів ще немає.");
+  });
+});
+
+describe("suggestions", () => {
+  const base: WeekData = {
+    current: { start: "2026-11-27", end: "2026-12-03" },
+    previous: { start: "2026-11-20", end: "2026-11-26" },
+    totals: [null, null],
+    queries: [[], []],
+  };
+  const week = (rows: Row[]): WeekData => ({ ...base, queries: [rows, []] });
+
+  it("asks to strengthen a page near the top without clicks, with all its queries", () => {
+    const list = suggestions(
+      week([row("болгарія", "/countries/bulgaria", 55, 0, 11.3), row("болгарії", "/countries/bulgaria", 3, 0, 9.7), row("маврикій", "/countries/mauritius", 37, 0, 10.7)]),
+    );
+    expect(list.map((s) => s.title)).toEqual([
+      "Посилити /countries/bulgaria під «болгарія» (поз. 11,2, 58 показів, 0 кліків)",
+      "Посилити /countries/mauritius під «маврикій» (поз. 10,7, 37 показів, 0 кліків)",
+    ]);
+    expect(list[0].prompt).toContain("за 27.11–03.12 сторінка /countries/bulgaria показується за запитами «болгарія» (55 показів, поз. 11,3), «болгарії» (3 покази, поз. 9,7)");
+    expect(list[0].prompt).toContain("без цін, візових правил");
+  });
+
+  it("asks for a better title when a page is high but rarely clicked", () => {
+    const [s] = suggestions(week([row("сиеста туроператор", "/", 40, 0, 2.8)]));
+    expect(s.title).toBe("Заголовок і опис /: високо (поз. 2,8), але рідко клікають");
+    expect(s.prompt).toContain("title і description");
+  });
+
+  it("skips pages that already get clicks, tiny ones and far ones, and stops at three", () => {
+    expect(suggestions(week([row("сієста", "/", 30, 6, 3), row("греція", "/countries/greece", 3, 0, 9), row("занзибар", "/countries/zanzibar", 40, 0, 52)]))).toEqual([]);
+    const many = ["a", "b", "c", "d"].map((q, i) => row(q, `/countries/${q}`, 20 - i, 0, 10));
+    expect(suggestions(week(many))).toHaveLength(3);
   });
 });

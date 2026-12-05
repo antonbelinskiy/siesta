@@ -54,6 +54,11 @@ with "Restricted" access in Search Console) and reads the Search Analytics API f
 7 days with data (ending 2 days ago) against the 7 before: totals, top queries with their pages, risers, and pages
 near the top without clicks. Every Monday from 10:00 Kyiv the same goes to `SEO_CHAT_IDS`; `/srv/siesta-bot/seo.json`
 remembers the week it was sent.
+The digest ends with «Що зробити цього тижня»: up to 3 tasks from `suggestions()` (a page near the top without
+clicks → strengthen its content; a page high up but rarely clicked → rewrite its title and description). Each has a
+«Доручити» button (`seo:<id>`, tasks kept in `/srv/siesta-bot/seo-tasks.json`): it starts a normal task with the
+task text as the request, so it goes through the same checks, preview and «На прод». Not while a task runs or a
+preview is open.
 
 ## Files
 

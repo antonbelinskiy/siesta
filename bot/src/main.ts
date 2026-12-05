@@ -7,7 +7,7 @@ import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChange
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
 import { transcribe, voiceProblem } from "./voice";
 import { leadSummary, leadsDb, statusLine as leadStatusLine, STATUSES, withStatus, type LeadStatus } from "./leads";
-import { digestDue, digestText, fetchWeek, weekKey } from "./gsc";
+import { digestDue, digestText, fetchWeek, suggestions, weekKey, type Suggestion } from "./gsc";
 
 /* ---------- стан: одна задача за раз, переживає перезапуск ---------- */
 type State = {
@@ -151,18 +151,68 @@ bot.command("zayavky", async (ctx) => {
 
 /* ---------- Google Search Console: /seo і щопонеділка (gsc.ts) ---------- */
 const gscReady = () => fs.existsSync(config.gscKeyFile);
-async function seoDigest() {
-  return digestText(await fetchWeek(config.gscKeyFile, config.gscSite));
+
+/* завдання з кнопок «Доручити»: зберігаємо у файл, щоб кнопки працювали й після перезапуску */
+type SeoTask = Suggestion & { createdAt: string };
+function loadTasks(): Record<string, SeoTask> {
+  try {
+    return JSON.parse(fs.readFileSync(config.seoTasksFile, "utf8")) as Record<string, SeoTask>;
+  } catch {
+    return {};
+  }
 }
+function saveTasks(list: Suggestion[]) {
+  const all = loadTasks();
+  const ids = list.map((t) => {
+    const id = Math.random().toString(36).slice(2, 10);
+    all[id] = { ...t, createdAt: new Date().toISOString() };
+    return id;
+  });
+  // лишаємо останні 30, старі кнопки просто застаріють
+  const kept = Object.entries(all).sort((x, y) => y[1].createdAt.localeCompare(x[1].createdAt)).slice(0, 30);
+  fs.writeFileSync(config.seoTasksFile, JSON.stringify(Object.fromEntries(kept), null, 2));
+  return ids;
+}
+
+/** зведення з блоком «Що зробити цього тижня» і кнопками «Доручити» */
+async function seoDigest() {
+  const data = await fetchWeek(config.gscKeyFile, config.gscSite);
+  const tasks = suggestions(data);
+  let text = digestText(data);
+  if (!tasks.length) return { text: clip(text), keyboard: undefined };
+  text += `\n\n🛠 Що зробити цього тижня:\n${tasks.map((t, i) => `${i + 1}. ${t.title}`).join("\n")}\n\nКнопка «Доручити» запускає звичайну зміну: я внесу правки й надішлю превью, на прод — лише після вашої кнопки.`;
+  const ids = saveTasks(tasks);
+  const keyboard = new InlineKeyboard();
+  ids.forEach((id, i) => keyboard.text(`🛠 ${i + 1}. Доручити`, `seo:${id}`).row());
+  return { text: clip(text, 3800), keyboard };
+}
+
 bot.command("seo", async (ctx) => {
   if (!gscReady()) return ctx.reply("Зведення з Google ще не налаштоване.");
   const msg = await ctx.reply("📈 Збираю дані з Google…");
   try {
-    await ctx.api.editMessageText(msg.chat.id, msg.message_id, clip(await seoDigest()), { link_preview_options: { is_disabled: true } });
+    const { text, keyboard } = await seoDigest();
+    await ctx.api.editMessageText(msg.chat.id, msg.message_id, text, { link_preview_options: { is_disabled: true }, reply_markup: keyboard });
   } catch (e) {
     console.error("seo", (e as Error).message);
     await ctx.api.editMessageText(msg.chat.id, msg.message_id, `⚠️ ${clip((e as Error).message, 500)}`);
   }
+});
+
+bot.callbackQuery(/^seo:(\w+)$/, async (ctx) => {
+  const task = loadTasks()[ctx.match[1]];
+  if (!task) return ctx.answerCallbackQuery({ text: "Це завдання застаріло. Надішліть /seo ще раз." });
+  if (state.phase === "working") return ctx.answerCallbackQuery({ text: "Ще працюю над попереднім. Натисніть, коли закінчу." });
+  if (state.phase === "review")
+    return ctx.answerCallbackQuery({ text: "Спершу завершіть поточну зміну: «На прод» або «Скасувати».", show_alert: true });
+  await ctx.answerCallbackQuery({ text: "Беру в роботу" });
+  // прибираємо лише натиснуту кнопку, інші завдання лишаються
+  const rows = (ctx.callbackQuery.message?.reply_markup?.inline_keyboard ?? []).filter(
+    (row) => !row.some((b) => "callback_data" in b && b.callback_data === ctx.callbackQuery.data),
+  );
+  await ctx.editMessageReplyMarkup({ reply_markup: rows.length ? { inline_keyboard: rows } : undefined }).catch(() => {});
+  await ctx.reply(`🛠 Доручено: ${task.title}`);
+  return submit(ctx, task.prompt, []);
 });
 
 /** щотижневе зведення тим, хто в SEO_CHAT_IDS; позначку «вже надіслано» тримаємо у файлі */
@@ -174,8 +224,9 @@ async function weeklySeo() {
   } catch {}
   const now = new Date();
   if (!digestDue(now, last)) return;
-  const text = clip(await seoDigest());
-  for (const chat of config.seoChatIds) await bot.api.sendMessage(chat, text, { link_preview_options: { is_disabled: true } }).catch((e) => console.error("seo send", e.message));
+  const { text, keyboard } = await seoDigest();
+  for (const chat of config.seoChatIds)
+    await bot.api.sendMessage(chat, text, { link_preview_options: { is_disabled: true }, reply_markup: keyboard }).catch((e) => console.error("seo send", e.message));
   fs.writeFileSync(config.seoStateFile, JSON.stringify({ week: weekKey(now) }));
 }
 setInterval(() => void weeklySeo().catch((e) => console.error("seo weekly", (e as Error).message)), 15 * 60_000);

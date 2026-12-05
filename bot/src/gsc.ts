@@ -147,6 +147,77 @@ export function digestText(d: WeekData, limit = 8): string {
   return lines.join("\n");
 }
 
+/* ---------- «Що зробити цього тижня»: завдання для агента з кнопкою «Доручити» ---------- */
+export type Suggestion = {
+  /** коротко для зведення */
+  title: string;
+  /** повне завдання агенту: звичайна задача бота з превью й «На прод» */
+  prompt: string;
+};
+
+const RULES_FOR_SEO = [
+  "Пиши лише перевірені факти, які не застаріють: без цін, візових правил, розкладів і обіцянок.",
+  "Тексти українською, у стилі сайту. Не змінюй інших сторінок, окрім посилань на цю.",
+].join(" ");
+
+/**
+ * До трьох завдань із даних тижня, по одному на сторінку:
+ * - сторінка близько до топу (поз. 4–20), є покази, а кліків немає: посилити зміст;
+ * - сторінка вже високо (поз. до 4), але її рідко обирають: переписати заголовок і опис для Google.
+ * Запити тієї ж сторінки йдуть у завдання разом, щоб агент бачив, що саме шукають.
+ */
+export function suggestions(d: WeekData, max = 3): Suggestion[] {
+  const [rows] = d.queries;
+  const byPage = new Map<string, Row[]>();
+  for (const r of rows) byPage.set(r.keys[1], [...(byPage.get(r.keys[1]) ?? []), r]);
+  const period = `${dm(d.current.start)}–${dm(d.current.end)}`;
+
+  const pages = [...byPage.entries()]
+    .map(([url, list]) => {
+      const sorted = [...list].sort((a, b) => b.impressions - a.impressions);
+      const impressions = list.reduce((s, r) => s + r.impressions, 0);
+      const clicks = list.reduce((s, r) => s + r.clicks, 0);
+      const position = list.reduce((s, r) => s + r.position * r.impressions, 0) / (impressions || 1);
+      return { url, page: path(url), sorted, impressions, clicks, position };
+    })
+    .filter((p) => p.impressions >= 5)
+    .sort((a, b) => b.impressions - a.impressions);
+
+  const out: Suggestion[] = [];
+  for (const p of pages) {
+    if (out.length >= max) break;
+    const main = p.sorted[0].keys[0];
+    const queries = p.sorted
+      .slice(0, 6)
+      .map((r) => `«${r.keys[0]}» (${shows(r.impressions)}, поз. ${pos(r.position)})`)
+      .join(", ");
+    const facts = `За даними Google Search Console за ${period} сторінка ${p.page} показується за запитами ${queries}; кліків: ${num(p.clicks)}.`;
+
+    if (p.clicks === 0 && p.position >= 4 && p.position <= 20) {
+      out.push({
+        title: `Посилити ${p.page} під «${main}» (поз. ${pos(p.position)}, ${shows(p.impressions)}, 0 кліків)`,
+        prompt: [
+          "Завдання з тижневого SEO-зведення.",
+          facts,
+          `Сторінка вже близько до першої сторінки Google, але її не обирають. Посиль її, щоб вона краще відповідала тому, що шукають люди за запитом «${main}»: додай корисні розділи (для країни, наприклад, курорти чи райони, погода й море по місяцях, як дістатися з Хмельницького) і 3–5 питань-відповідей, а також посилання на цю сторінку з 1–2 доречних місць сайту.`,
+          RULES_FOR_SEO,
+        ].join("\n\n"),
+      });
+    } else if (p.position < 4 && p.impressions >= 10 && p.clicks / p.impressions < 0.03) {
+      out.push({
+        title: `Заголовок і опис ${p.page}: високо (поз. ${pos(p.position)}), але рідко клікають`,
+        prompt: [
+          "Завдання з тижневого SEO-зведення.",
+          facts,
+          `Сторінка вже серед перших у Google, але її рідко обирають. Перепиши для неї заголовок і опис у результатах пошуку (title і description у pageMetadata), щоб вони відповідали запиту «${main}» і пояснювали, чому варто відкрити саме цю сторінку. Заголовок до 60 символів, опис до 155.`,
+          RULES_FOR_SEO,
+        ].join("\n\n"),
+      });
+    }
+  }
+  return out;
+}
+
 /* ---------- розклад: понеділок, 10:00 за Києвом, раз на тиждень ---------- */
 /** "2026-W49"-подібний ключ тижня (за понеділком у Києві), щоб не надіслати двічі */
 export function weekKey(now = new Date()) {

@@ -32,6 +32,8 @@ export const config = {
   gscSite: process.env.GSC_SITE || "https://siestakhm.com/",
   seoChatIds: parseIds(process.env.SEO_CHAT_IDS),
   seoStateFile: process.env.SEO_STATE_FILE || "/srv/siesta-bot/seo.json",
+  /** завдання з кнопок «Доручити» у зведенні: id → текст завдання */
+  seoTasksFile: process.env.SEO_TASKS_FILE || "/srv/siesta-bot/seo-tasks.json",
 };
 // ANTHROPIC_API_KEY читає сам Agent SDK із середовища
 need("ANTHROPIC_API_KEY");
