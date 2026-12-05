@@ -176,7 +176,14 @@ export default function Home() {
               </h2>
               <p className="mt-3 max-w-xl text-slate-600">
                 Країни й острови, які наші туристи обирають найчастіше: факти,
-                сильні сторони відпочинку та найкращий сезон.
+                сильні сторони відпочинку та найкращий сезон. Наприклад,{" "}
+                <Link
+                  href="/countries/bulgaria"
+                  className="font-semibold text-navy-600 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
+                >
+                  відпочинок у Болгарії
+                </Link>
+                : курорти, море по місяцях і дорога з Хмельницького.
               </p>
             </div>
             <Link href="/countries" className="btn btn-outline">

@@ -5,6 +5,7 @@ import { CountryBreadcrumbs } from "@/components/countries/CountryBreadcrumbs";
 import { CountryGallery } from "@/components/countries/CountryGallery";
 import { CountryHero } from "@/components/countries/CountryHero";
 import { countries, getCountry } from "@/content/countries";
+import { faqJsonLd, JsonLd } from "../../_seo/JsonLd";
 import { pageMetadata } from "../../_seo/metadata";
 import { PageTransition } from "@/components/PageTransition";
 import { Reveal } from "@/components/Reveal";
@@ -39,7 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // while choosing where to go, so the snippet offers a tour, not just facts.
   const base = pageMetadata({
     title: `Відпочинок ${country.nameIn}: тури з Хмельницького, сезон — «Сієста»`,
-    description: `${country.hook}. Коли краще їхати, факти й фото. Підберемо тур ${country.nameIn} під ваші дати та бюджет — «Сієста», Хмельницький.`,
+    description:
+      country.metaDescription ??
+      `${country.hook}. Коли краще їхати, факти й фото. Підберемо тур ${country.nameIn} під ваші дати та бюджет — «Сієста», Хмельницький.`,
     path: `/countries/${country.slug}`,
   });
 
@@ -71,9 +74,11 @@ export default async function CountryPage({ params }: Props) {
   if (!country) notFound();
 
   const others = countries.filter((other) => other.slug !== country.slug);
+  const { resorts, climate, gettingThere, faq } = country;
 
   return (
     <PageTransition>
+      {faq && <JsonLd data={faqJsonLd(faq)} />}
       <CountryHero country={country} />
 
       <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
@@ -164,6 +169,117 @@ export default async function CountryPage({ params }: Props) {
         </div>
       </section>
 
+
+      {resorts && (
+        <section
+          aria-labelledby="resorts-title"
+          className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+        >
+          <Reveal>
+            <p className="eyebrow text-gold-700">Курорти</p>
+            <h2 id="resorts-title" className={sectionTitle}>
+              Куди поїхати {country.nameIn}
+            </h2>
+          </Reveal>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {resorts.map((resort, index) => (
+              <Reveal
+                as="li"
+                key={resort.name}
+                delay={(index % 3) * 80}
+                className="card p-7"
+              >
+                <p className="eyebrow text-gold-700">{resort.area}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-navy-800">
+                  {resort.name}
+                </h3>
+                <p className="mt-3 text-slate-600">{resort.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {climate && (
+        <section aria-labelledby="climate-title" className="bg-cream-100">
+          <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8">
+            <Reveal>
+              <p className="eyebrow text-gold-700">Погода й море</p>
+              <h2 id="climate-title" className={sectionTitle}>
+                Погода {country.nameIn} по місяцях
+              </h2>
+              <p className="mt-4 text-slate-600">
+                {climate.place}, {climate.source}: температура повітря вдень і
+                води в морі.
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="card mt-8 overflow-hidden p-0">
+              <table className="w-full text-left">
+                <thead className="bg-navy-800 text-cream-50">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-label text-sm sm:px-6">
+                      Місяць
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-sm sm:px-6">
+                      Повітря вдень
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-label text-sm sm:px-6">
+                      Море
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {climate.months.map((row) => (
+                    <tr
+                      key={row.month}
+                      className="border-t border-navy-800/10 text-slate-700"
+                    >
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-navy-800 sm:px-6"
+                      >
+                        {row.month}
+                      </th>
+                      <td className="px-4 py-3 sm:px-6">+{row.air} °C</td>
+                      <td className="px-4 py-3 sm:px-6">+{row.sea} °C</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {gettingThere && (
+        <section
+          aria-labelledby="getting-there-title"
+          className="mx-auto max-w-6xl px-5 pt-16 sm:px-8"
+        >
+          <Reveal>
+            <p className="eyebrow text-gold-700">Дорога</p>
+            <h2 id="getting-there-title" className={sectionTitle}>
+              Як дістатися з Хмельницького
+            </h2>
+          </Reveal>
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {gettingThere.map((way, index) => (
+              <Reveal
+                as="li"
+                key={way.title}
+                delay={(index % 3) * 80}
+                className="card border-t-4 border-gold-500 p-7"
+              >
+                <h3 className="font-display text-2xl font-semibold text-navy-800">
+                  {way.title}
+                </h3>
+                <p className="mt-3 text-slate-600">{way.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section
         aria-labelledby="gallery-title"
         className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
@@ -178,6 +294,46 @@ export default async function CountryPage({ params }: Props) {
           <CountryGallery country={country} />
         </Reveal>
       </section>
+
+      {faq && (
+        <section
+          aria-labelledby="country-faq-title"
+          className="mx-auto max-w-4xl px-5 pb-16 sm:px-8"
+        >
+          <Reveal>
+            <p className="eyebrow text-gold-700">Питання та відповіді</p>
+            <h2 id="country-faq-title" className={sectionTitle}>
+              Часті запитання про {country.nameAbout}
+            </h2>
+          </Reveal>
+          <ul className="mt-8 space-y-4">
+            {faq.map((item, index) => (
+              <Reveal as="li" key={item.question} delay={(index % 4) * 60}>
+                <details className="card group p-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 rounded-card p-6 font-display text-2xl font-semibold text-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 sm:px-8">
+                    {item.question}
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      className="size-6 shrink-0 text-gold-700 transition-transform duration-300 group-open:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <p className="px-6 pb-6 text-lg text-slate-700 sm:px-8">
+                    {item.answer}
+                  </p>
+                </details>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section
         aria-labelledby="others-title"
