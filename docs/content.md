@@ -19,7 +19,7 @@ add it to `docs/company-info.md` too.
 | Countries: texts, facts, seasons, photos | `src/content/countries.ts` + `public/images/countries/<slug>/` |
 | Reviews (`/reviews`) | `reviews` array in `src/app/reviews/page.tsx` |
 | About page facts and text | `src/app/about/page.tsx` |
-| Home page sections | `src/app/page.tsx` (top slides: `heroSlides`, first one is early booking), `src/components/CruisesTeaser.tsx` (cruises, `/#cruises`, texts and photo in `src/content/cruises.ts`), `src/components/HotToursTeaser.tsx`, `src/components/WeddingsTeaser.tsx`, `src/components/GiftCertificateTeaser.tsx` (gift certificate, `/#certificate`) |
+| Home page sections | `src/app/page.tsx` (top slides: `heroSlides`, first one is early booking), `src/components/DealOfTheDay.tsx` («Пропозиція дня» under the search, `/#deal`, texts and photo in `src/content/dealOfTheDay.ts`), `src/components/CruisesTeaser.tsx` (cruises, `/#cruises`, texts and photo in `src/content/cruises.ts`), `src/components/HotToursTeaser.tsx`, `src/components/WeddingsTeaser.tsx`, `src/components/GiftCertificateTeaser.tsx` (gift certificate, `/#certificate`) |
 | Wedding trips (`/weddings` and the home section): services, steps, photos | `src/content/weddings.ts` + `public/images/weddings/` |
 | Page titles and descriptions for Google | `pageMetadata({...})` at the top of each `page.tsx` |
 | IT-Tour module ids | `src/config/ittour.ts` |
