@@ -7,7 +7,7 @@ import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChange
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
 import { transcribe, voiceProblem } from "./voice";
 import { leadSummary, leadsDb, statusLine as leadStatusLine, STATUSES, withStatus, type LeadStatus } from "./leads";
-import { digestDue, digestText, fetchWeek, suggestions, weekKey, type Suggestion } from "./gsc";
+import { digestDue, digestText, fetchWeek, pausedLine, recentlyImproved, suggestions, weekKey, type Suggestion } from "./gsc";
 
 /* ---------- стан: одна задача за раз, переживає перезапуск ---------- */
 type State = {
@@ -98,6 +98,7 @@ bot.callbackQuery("ship", async (ctx) => {
   const msg = await ctx.reply("🚀 Викладаю на прод…");
   try {
     await shipToMain(config.workspace, state.branch);
+    markSeoDone(state.requests);
     state = { ...IDLE };
     save();
     await ctx.api.editMessageText(msg.chat.id, msg.message_id, `✅ Готово. Через 1–2 хвилини зміни будуть тут:\n${config.prodUrl}`, HTML);
@@ -153,7 +154,7 @@ bot.command("zayavky", async (ctx) => {
 const gscReady = () => fs.existsSync(config.gscKeyFile);
 
 /* завдання з кнопок «Доручити»: зберігаємо у файл, щоб кнопки працювали й після перезапуску */
-type SeoTask = Suggestion & { createdAt: string };
+type SeoTask = Omit<Suggestion, "page"> & { page?: string; createdAt: string };
 function loadTasks(): Record<string, SeoTask> {
   try {
     return JSON.parse(fs.readFileSync(config.seoTasksFile, "utf8")) as Record<string, SeoTask>;
@@ -174,11 +175,39 @@ function saveTasks(list: Suggestion[]) {
   return ids;
 }
 
+/* виконані завдання зі зведення: сторінка → коли виклали на прод; такі сторінки якийсь час не пропонуємо */
+function loadDone(): Record<string, string> {
+  try {
+    return JSON.parse(fs.readFileSync(config.seoDoneFile, "utf8")) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+/** після «На прод»: якщо зміна почалась із кнопки «Доручити», запам'ятати її сторінку */
+function markSeoDone(requests: string[]) {
+  // завдання, збережені до появи поля page, мають шлях лише в тексті
+  const pages = Object.values(loadTasks())
+    .filter((t) => requests.includes(t.prompt))
+    .map((t) => t.page ?? /сторінка (\/\S*) показується/.exec(t.prompt)?.[1])
+    .filter((p): p is string => !!p);
+  if (!pages.length) return;
+  try {
+    const done = loadDone();
+    for (const p of pages) done[p] = new Date().toISOString();
+    fs.writeFileSync(config.seoDoneFile, JSON.stringify(done, null, 2));
+    console.log(`seo: виконано ${pages.join(", ")}`);
+  } catch (e) {
+    console.error("seo done", (e as Error).message);
+  }
+}
+
 /** зведення з блоком «Що зробити цього тижня» і кнопками «Доручити» */
 async function seoDigest() {
   const data = await fetchWeek(config.gscKeyFile, config.gscSite);
-  const tasks = suggestions(data);
+  const paused = recentlyImproved(loadDone());
+  const tasks = suggestions(data, 3, new Set(paused.keys()));
   let text = digestText(data);
+  if (paused.size) text += `\n\n⏳ ${pausedLine(paused)}`;
   if (!tasks.length) return { text: clip(text), keyboard: undefined };
   text += `\n\n🛠 Що зробити цього тижня:\n${tasks.map((t, i) => `${i + 1}. ${t.title}`).join("\n")}\n\nКнопка «Доручити» запускає звичайну зміну: я внесу правки й надішлю превью, на прод — лише після вашої кнопки.`;
   const ids = saveTasks(tasks);

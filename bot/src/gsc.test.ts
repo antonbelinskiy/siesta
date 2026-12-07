@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { digestDue, digestText, shows, signedJwt, suggestions, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
+import { digestDue, digestText, pausedLine, recentlyImproved, shows, signedJwt, suggestions, weekKey, weekWindows, type Row, type WeekData } from "./gsc";
 
 describe("signedJwt", () => {
   it("is an RS256 token for the read-only Search Console scope, verifiable with the public key", () => {
@@ -106,6 +106,12 @@ describe("suggestions", () => {
     expect(list[0].prompt).toContain("без цін, візових правил");
   });
 
+  it("skips pages already improved and takes the next one", () => {
+    const rows = [row("болгарія", "/countries/bulgaria", 55, 0, 11.3), row("єгипет", "/countries/egypt", 11, 0, 13)];
+    const list = suggestions(week(rows), 3, new Set(["/countries/bulgaria"]));
+    expect(list.map((s) => s.page)).toEqual(["/countries/egypt"]);
+  });
+
   it("leaves brand searches to the Google profile and links", () => {
     for (const q of ["сієста", "сиеста туроператор", "siesta", "ішуіеф", "cbtcnf", "садиба сієста"])
       expect(suggestions(week([row(q, "/", 40, 0, 9)])), q).toEqual([]);
@@ -121,5 +127,16 @@ describe("suggestions", () => {
     expect(suggestions(week([row("сієста", "/", 30, 6, 3), row("греція", "/countries/greece", 3, 0, 9), row("занзибар", "/countries/zanzibar", 40, 0, 52)]))).toEqual([]);
     const many = ["a", "b", "c", "d"].map((q, i) => row(q, `/countries/${q}`, 20 - i, 0, 10));
     expect(suggestions(week(many))).toHaveLength(3);
+  });
+});
+
+describe("recentlyImproved", () => {
+  it("keeps pages shipped within four weeks and names them with the date", () => {
+    const done = { "/countries/bulgaria": "2026-12-05T15:25:54Z", "/countries/egypt": "2026-11-01T10:00:00Z" };
+    const paused = recentlyImproved(done, new Date("2026-12-07T08:05:00Z"));
+    expect([...paused.keys()]).toEqual(["/countries/bulgaria"]);
+    expect(pausedLine(paused)).toBe("Уже посилені, чекаємо, поки Google їх оновить (до 28 днів): /countries/bulgaria (05.12).");
+    expect(recentlyImproved(done, new Date("2027-01-03T12:00:00Z")).size).toBe(0);
+    expect(pausedLine(new Map())).toBe("");
   });
 });

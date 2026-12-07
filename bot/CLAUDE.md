@@ -59,6 +59,8 @@ clicks → strengthen its content; a page high up but rarely clicked → rewrite
 «Доручити» button (`seo:<id>`, tasks kept in `/srv/siesta-bot/seo-tasks.json`): it starts a normal task with the
 task text as the request, so it goes through the same checks, preview and «На прод». Not while a task runs or a
 preview is open. Brand searches (`BRAND` in `gsc.ts`) get no tasks: the Google profile and links help those.
+When a change that started from «Доручити» goes to prod, its page is written to `/srv/siesta-bot/seo-done.json`
+(page → time); for 28 days (`COOLDOWN_DAYS`) that page gets no new task and the digest lists it as waiting for Google.
 
 ## Files
 

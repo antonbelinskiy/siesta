@@ -34,6 +34,8 @@ export const config = {
   seoStateFile: process.env.SEO_STATE_FILE || "/srv/siesta-bot/seo.json",
   /** завдання з кнопок «Доручити» у зведенні: id → текст завдання */
   seoTasksFile: process.env.SEO_TASKS_FILE || "/srv/siesta-bot/seo-tasks.json",
+  /** виконані завдання: сторінка → коли виклали на прод; такі сторінки 4 тижні не пропонуємо */
+  seoDoneFile: process.env.SEO_DONE_FILE || "/srv/siesta-bot/seo-done.json",
 };
 // ANTHROPIC_API_KEY читає сам Agent SDK із середовища
 need("ANTHROPIC_API_KEY");
