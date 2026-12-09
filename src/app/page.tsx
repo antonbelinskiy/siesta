@@ -36,6 +36,8 @@ const earlyBookingPerks = [
   "Анулювання без штрафів",
 ];
 
+// Slide titles are plain paragraphs, not headings: the page outline starts
+// with the <h1> in the search card, and every slide has its own aria-label.
 const heroSlides: HeroSlide[] = [
   {
     label: "Раннє бронювання літа",
@@ -60,9 +62,9 @@ const heroSlides: HeroSlide[] = [
           <span aria-hidden className="h-px w-8 bg-gold-500" />
           Раннє бронювання
         </p>
-        <h2 className="mt-5 max-w-2xl font-display text-5xl font-semibold leading-[1.05] text-gold-200 sm:text-6xl lg:text-7xl">
+        <p className="mt-5 max-w-2xl font-display text-5xl font-semibold leading-[1.05] text-gold-200 sm:text-6xl lg:text-7xl">
           Літній відпочинок за акційними цінами
-        </h2>
+        </p>
         <p className="mt-6 max-w-xl text-lg text-navy-100">
           Плануйте літню відпустку вже зараз, поки є вибір готелів.
         </p>
@@ -112,9 +114,9 @@ const heroSlides: HeroSlide[] = [
         <p className="eyebrow text-gold-300">
           У туризмі з {site.since} року
         </p>
-        <h2 className="mt-5 max-w-3xl font-display text-gold-200 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+        <p className="mt-5 max-w-3xl font-display text-gold-200 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
           Твоя подорож починається тут
-        </h2>
+        </p>
         <p className="mt-6 max-w-xl text-lg text-navy-200">
           Підберемо тур у будь-яку країну світу. На зв’язку 24/7, онлайн з
           будь-якого міста.
