@@ -21,14 +21,7 @@ export type HeroSlide = {
  * All slides share one grid cell, so the band is as tall as the tallest
  * slide and does not jump when they change.
  */
-export function HeroSlider({
-  heading,
-  slides,
-}: {
-  /** The page's `<h1>`: stays above the slides, so it is seen whichever slide is on. */
-  heading?: ReactNode;
-  slides: HeroSlide[];
-}) {
+export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -73,7 +66,6 @@ export function HeroSlider({
       ))}
 
       <div className="mx-auto max-w-6xl px-5 pb-44 pt-16 sm:px-8 sm:pt-24 lg:pb-52">
-        {heading && <div className="mb-8 sm:mb-10">{heading}</div>}
         <div className="grid">
           {slides.map((slide, index) => (
             <div

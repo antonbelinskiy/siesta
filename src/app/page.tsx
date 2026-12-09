@@ -139,14 +139,7 @@ const heroSlides: HeroSlide[] = [
 export default function Home() {
   return (
     <PageTransition>
-      <HeroSlider
-        heading={
-          <h1 className="font-display text-2xl font-semibold text-cream-50 sm:text-3xl">
-            Турагенція «Сієста» у&nbsp;Хмельницькому
-          </h1>
-        }
-        slides={heroSlides}
-      />
+      <HeroSlider slides={heroSlides} />
 
       <section
         id="search"
@@ -154,9 +147,13 @@ export default function Home() {
         className="relative z-[1] mx-auto -mt-28 max-w-6xl scroll-mt-24 px-3 sm:px-8"
       >
         <div className="rounded-panel bg-white p-4 shadow-panel ring-1 ring-navy-900/5 sm:p-7">
+          {/* The page's <h1>: the slides above change, this label is always on screen. */}
+          <h1 className="eyebrow text-gold-700">
+            Турагенція «Сієста» у&nbsp;Хмельницькому
+          </h1>
           <h2
             id="search-title"
-            className="mb-5 font-display text-3xl font-semibold text-navy-800"
+            className="mb-5 mt-2 font-display text-3xl font-semibold text-navy-800"
           >
             Пошук та бронювання турів
           </h2>
