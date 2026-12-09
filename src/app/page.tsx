@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AgencyIntro } from "@/components/AgencyIntro";
 import { CountryCard } from "@/components/countries/CountryCard";
 import { CruisesTeaser } from "@/components/CruisesTeaser";
 import { DealOfTheDay } from "@/components/DealOfTheDay";
@@ -18,7 +19,7 @@ import { WeddingsTeaser } from "@/components/WeddingsTeaser";
 export const metadata = pageMetadata({
   title: "Туристична агенція «Сієста», Хмельницький — тури онлайн",
   description:
-    "Туристична агенція «Сієста» у Хмельницькому: пошук і бронювання турів онлайн, гарячі тури, туристичне страхування. У туризмі з 2003 року, на зв’язку 24/7.",
+    "Туристична агенція «Сієста» у Хмельницькому: пошук і бронювання турів онлайн, гарячі та екскурсійні тури, круїзи, туристичне страхування. У туризмі з 2003 року, на зв’язку 24/7.",
   path: "/",
 });
 
@@ -111,9 +112,9 @@ const heroSlides: HeroSlide[] = [
         <p className="eyebrow text-gold-300">
           У туризмі з {site.since} року
         </p>
-        <h1 className="mt-5 max-w-3xl font-display text-gold-200 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+        <h2 className="mt-5 max-w-3xl font-display text-gold-200 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
           Твоя подорож починається тут
-        </h1>
+        </h2>
         <p className="mt-6 max-w-xl text-lg text-navy-200">
           Підберемо тур у будь-яку країну світу. На зв’язку 24/7, онлайн з
           будь-якого міста.
@@ -138,7 +139,14 @@ const heroSlides: HeroSlide[] = [
 export default function Home() {
   return (
     <PageTransition>
-      <HeroSlider slides={heroSlides} />
+      <HeroSlider
+        heading={
+          <h1 className="font-display text-2xl font-semibold text-cream-50 sm:text-3xl">
+            Турагенція «Сієста» у&nbsp;Хмельницькому
+          </h1>
+        }
+        slides={heroSlides}
+      />
 
       <section
         id="search"
@@ -224,6 +232,7 @@ export default function Home() {
         </div>
       </section>
 
+      <AgencyIntro />
     </PageTransition>
   );
 }

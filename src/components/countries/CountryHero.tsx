@@ -30,8 +30,8 @@ export function CountryHero({ country }: { country: Country }) {
         />
         <div className="mx-auto flex min-h-[26rem] max-w-6xl flex-col justify-end px-5 pb-12 pt-32 sm:min-h-[32rem] sm:px-8 sm:pb-16">
           <p className="eyebrow text-gold-300">Напрямки</p>
-          <h1 className="mt-4 font-display text-6xl font-semibold leading-none text-gold-200 sm:text-7xl">
-            {country.name}
+          <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] text-gold-200 sm:text-7xl">
+            Тури {country.nameTo}
           </h1>
           <p className="mt-5 max-w-2xl text-xl text-cream-50">
             {country.hook}

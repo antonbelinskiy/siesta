@@ -7,7 +7,7 @@ import { PageTransition } from "@/components/PageTransition";
 const PATH = "/contacts";
 
 export const metadata = pageMetadata({
-  title: "Контакти — туристична агенція «Сієста», Хмельницький",
+  title: "Контакти: адреса і телефон — турагенція «Сієста», Хмельницький",
   description:
     "Контакти туристичної агенції «Сієста»: Хмельницький, вул. Свободи, 18/2, офіс 68. Телефони (067) 731-08-28, (067) 767-15-08. На зв’язку 24/7.",
   path: PATH,

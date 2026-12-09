@@ -30,6 +30,8 @@ export type Country = {
   name: string;
   /** Locative with its preposition: «у Туреччині», «на Мальдівах». */
   nameIn: string;
+  /** Direction with its preposition, for «тури …»: «до Туреччини», «на Мальдіви». */
+  nameTo: string;
   /** Accusative, for «про …»: «Туреччину». */
   nameAbout: string;
   hook: string;
@@ -87,6 +89,7 @@ export const countries: Country[] = [
     slug: "turkey",
     name: "Туреччина",
     nameIn: "у Туреччині",
+    nameTo: "до Туреччини",
     nameAbout: "Туреччину",
     hook: "Море, готелі «все включено» і тисячі років історії в одній поїздці",
     intro:
@@ -172,6 +175,7 @@ export const countries: Country[] = [
     slug: "egypt",
     name: "Єгипет",
     nameIn: "у Єгипті",
+    nameTo: "до Єгипту",
     nameAbout: "Єгипет",
     hook: "Тепле море цілий рік і найдавніші пам’ятки світу",
     intro:
@@ -256,6 +260,7 @@ export const countries: Country[] = [
     slug: "bulgaria",
     name: "Болгарія",
     nameIn: "у Болгарії",
+    nameTo: "до Болгарії",
     nameAbout: "Болгарію",
     hook: "Піщані пляжі Чорного моря і старовинні містечка на півостровах",
     intro:
@@ -430,6 +435,7 @@ export const countries: Country[] = [
     slug: "greece",
     name: "Греція",
     nameIn: "у Греції",
+    nameTo: "до Греції",
     nameAbout: "Грецію",
     hook: "Тисячі островів, античні міста і кухня, заради якої повертаються",
     intro:
@@ -514,6 +520,7 @@ export const countries: Country[] = [
     slug: "maldives",
     name: "Мальдіви",
     nameIn: "на Мальдівах",
+    nameTo: "на Мальдіви",
     nameAbout: "Мальдіви",
     hook: "Один острів — один готель, а довкола лише лагуна",
     intro:
@@ -599,6 +606,7 @@ export const countries: Country[] = [
     slug: "dominican-republic",
     name: "Домінікана",
     nameIn: "у Домінікані",
+    nameTo: "до Домінікани",
     nameAbout: "Домінікану",
     hook: "Карибське море, кокосові пальми і ритми меренге",
     intro:
@@ -683,6 +691,7 @@ export const countries: Country[] = [
     slug: "zanzibar",
     name: "Занзібар",
     nameIn: "на Занзібарі",
+    nameTo: "на Занзібар",
     nameAbout: "Занзібар",
     hook: "Острів прянощів з білим піском і бірюзовим океаном",
     intro:
@@ -764,6 +773,7 @@ export const countries: Country[] = [
     slug: "mauritius",
     name: "Маврикій",
     nameIn: "на Маврикії",
+    nameTo: "на Маврикій",
     nameAbout: "Маврикій",
     hook: "Вулканічний острів з лагунами, горами і кольоровими пісками",
     intro:
@@ -943,6 +953,7 @@ export const countries: Country[] = [
     slug: "sri-lanka",
     name: "Шрі-Ланка",
     nameIn: "на Шрі-Ланці",
+    nameTo: "на Шрі-Ланку",
     nameAbout: "Шрі-Ланку",
     hook: "Океан, чайні гори і давні міста на одному острові",
     intro:
@@ -1024,6 +1035,7 @@ export const countries: Country[] = [
     slug: "hainan",
     name: "Хайнань",
     nameIn: "на Хайнані",
+    nameTo: "на Хайнань",
     nameAbout: "Хайнань",
     hook: "Тропічний острів Китаю, де тепле море чекає навіть узимку",
     intro:
@@ -1206,6 +1218,7 @@ export const countries: Country[] = [
     slug: "phu-quoc",
     name: "Фукуок",
     nameIn: "на Фукуоку",
+    nameTo: "на Фукуок",
     nameAbout: "Фукуок",
     hook: "Найбільший острів В’єтнаму з білим піском і тропічним лісом",
     intro:

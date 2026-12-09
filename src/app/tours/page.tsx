@@ -7,7 +7,7 @@ import { pageMetadata } from "../_seo/metadata";
 const PATH = "/tours";
 
 export const metadata = pageMetadata({
-  title: "Гарячі тури — «Сієста», Хмельницький",
+  title: "Гарячі тури та путівки — турагенція «Сієста», Хмельницький",
   description:
     "Гарячі тури з вильотом найближчими днями від туристичної агенції «Сієста» у Хмельницькому. Ціни оновлюються автоматично.",
   path: PATH,

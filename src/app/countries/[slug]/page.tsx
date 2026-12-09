@@ -38,8 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // People reach these pages with one-word searches ("болгарія", "маврикій")
   // while choosing where to go, so the snippet offers a tour, not just facts.
+  // The title starts with what a buyer types: «тури до Болгарії».
   const base = pageMetadata({
-    title: `Відпочинок ${country.nameIn}: тури з Хмельницького, сезон — «Сієста»`,
+    title: `Тури ${country.nameTo} з Хмельницького: відпочинок і сезон — «Сієста»`,
     description:
       country.metaDescription ??
       `${country.hook}. Коли краще їхати, факти й фото. Підберемо тур ${country.nameIn} під ваші дати та бюджет — «Сієста», Хмельницький.`,
@@ -108,7 +109,7 @@ export default async function CountryPage({ params }: Props) {
             </div>
           </dl>
           <Link href="/#search" className="btn btn-secondary mt-7 w-full">
-            Підібрати тур
+            Підібрати тур {country.nameTo}
           </Link>
         </aside>
       </section>
