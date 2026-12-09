@@ -62,6 +62,12 @@ preview is open. Brand searches (`BRAND` in `gsc.ts`) get no tasks: the Google p
 When a change that started from «Доручити» goes to prod, its page is written to `/srv/siesta-bot/seo-done.json`
 (page → time); for 28 days (`COOLDOWN_DAYS`) that page gets no new task and the digest lists it as waiting for Google.
 
+## IndexNow
+
+After «На прод» succeeds, `pingIndexNow` (`indexnow.ts`) runs in the background: waits 3 minutes for Vercel, reads
+`sitemap.xml` on `PROD_URL`, and POSTs every page URL to `api.indexnow.org` with `INDEXNOW_KEY` (default in `config.ts`;
+the key file is `public/<key>.txt` on the site). The result goes to the log only; a failure never touches the ship reply.
+
 ## Files
 
 `src/main.ts` Telegram handlers and the task flow · `src/agent.ts` Agent SDK call and the agent's rules ·

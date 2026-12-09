@@ -16,6 +16,8 @@ export const config = {
   vercelTeam: process.env.VERCEL_TEAM_SLUG || "antonbelinskiys-projects",
   /** адреса сайту, яку бот показує після «На прод» */
   prodUrl: process.env.PROD_URL || "https://siestakhm.com/",
+  /** ключ IndexNow (публічний за задумом); файл public/<ключ>.txt на сайті */
+  indexNowKey: process.env.INDEXNOW_KEY || "db9787d8269999a6a6e1466cc55c073e",
   model: process.env.CLAUDE_MODEL || "claude-opus-5-5",
   /** межа витрат на одне повідомлення, USD */
   maxBudgetUsd: Number(process.env.MAX_BUDGET_USD || 3),

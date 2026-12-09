@@ -3,6 +3,7 @@ import path from "node:path";
 import { Bot, InlineKeyboard, type Context } from "grammy";
 import { runAgent } from "./agent";
 import { config } from "./config";
+import { pingIndexNow } from "./indexnow";
 import { changedFiles, commitAndPush, dropBranch, gate, guardProblems, hasChanges, shipToMain, startBranch, useBranch } from "./git";
 import { addSpend, branchName, clip, commitTitle, esc, monthKey, previewUrl, promptWithImages, spendLine, type Spend } from "./util";
 import { transcribe, voiceProblem } from "./voice";
@@ -101,6 +102,7 @@ bot.callbackQuery("ship", async (ctx) => {
     markSeoDone(state.requests);
     state = { ...IDLE };
     save();
+    void pingIndexNow(config.prodUrl, config.indexNowKey);
     await ctx.api.editMessageText(msg.chat.id, msg.message_id, `✅ Готово. Через 1–2 хвилини зміни будуть тут:\n${config.prodUrl}`, HTML);
   } catch (e) {
     await ctx.api.editMessageText(msg.chat.id, msg.message_id, `⚠️ Не вдалося викласти.\n<pre>${esc(clip((e as Error).message, 1500))}</pre>`, HTML);

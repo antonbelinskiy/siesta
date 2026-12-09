@@ -30,6 +30,17 @@ Vercel previews they may show nothing: that is not a bug in the change. Two show
 - Structured data in `src/app/_seo/JsonLd.tsx`: `TravelAgency` on every page, breadcrumbs and FAQ per page.
 - `/llms.txt` (`src/app/llms.txt/route.ts`) summarises the agency for AI assistants from the same content files.
 
+## IndexNow
+
+Key file `public/db9787d8269999a6a6e1466cc55c073e.txt` (the key itself, public by design) is served at `https://siestakhm.com/db9787d8269999a6a6e1466cc55c073e.txt`. The bot
+pings IndexNow after every «На прод» (`bot/CLAUDE.md`). After a manual deploy, ping by hand:
+
+```
+curl "https://api.indexnow.org/indexnow?url=https://siestakhm.com/&key=db9787d8269999a6a6e1466cc55c073e&keyLocation=https://siestakhm.com/db9787d8269999a6a6e1466cc55c073e.txt"
+```
+
+For many pages, POST JSON `{host, key, keyLocation, urlList}` to `https://api.indexnow.org/indexnow`.
+
 ## Deploy
 
 - Vercel project `siesta` (team `antonbelinskiys-projects`). Push to `main` → production at `https://siestakhm.com`
