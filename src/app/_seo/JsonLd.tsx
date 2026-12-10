@@ -114,12 +114,18 @@ export function faqJsonLd(items: readonly { question: string; answer: string }[]
   };
 }
 
+/**
+ * The site's name for the line above the link in Google results. «Сієста» alone is a
+ * common word, so Google may not use it: the alternate names are its fallbacks, in
+ * order of preference. The URL is the home page as in its canonical, with the slash.
+ */
 export const webSiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   name: site.name,
-  url: site.url,
+  alternateName: ["Туристична агенція «Сієста»", "SIESTA TRAVEL", "Сієста Хмельницький"],
+  url: `${site.url}/`,
   inLanguage: "uk",
   publisher: { "@id": ORGANIZATION_ID },
 };
