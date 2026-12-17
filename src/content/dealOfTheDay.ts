@@ -37,10 +37,11 @@ export const dealOfTheDay = {
      * Path under /public. The hotel beach under pine trees: Iryna sent this
      * photo in Telegram on 2026-12-17 as a photo of the hotel. It is not from
      * a stock site; source and licence are hers to confirm, so no credit.
+     * This is her enlarged (likely AI-enhanced) version of that photo.
      */
-    src: "/images/deal-of-the-day/amarin-pine-beach.jpg",
+    src: "/images/deal-of-the-day/amarin-pine-beach-hq.jpg",
     alt: "Пляж готелю Amarin під соснами: шезлонги, парасольки й прозоре море",
-    width: 1024,
-    height: 666,
+    width: 1556,
+    height: 1011,
   },
 };
