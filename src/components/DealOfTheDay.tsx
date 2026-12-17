@@ -73,12 +73,16 @@ export function DealOfTheDay() {
               ))}
             </dl>
 
-            <div className="mt-6 border-t border-cream-200 pt-6">
-              <p className="text-sm text-slate-600">{deal.price.for}</p>
-              <p className="font-display text-4xl font-semibold text-coral sm:text-5xl">
-                {deal.price.amount}
-              </p>
-            </div>
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-cream-200 pt-6">
+              {deal.prices.map((price) => (
+                <div key={price.for}>
+                  <dt className="text-sm text-slate-600">{price.for}</dt>
+                  <dd className="font-display text-4xl font-semibold text-coral sm:text-5xl">
+                    {price.amount}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <p className="mt-4 text-slate-600">
               Бронювання та консультація:{" "}
