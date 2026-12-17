@@ -34,13 +34,13 @@ export const dealOfTheDay = {
   phoneHref: "tel:+380677671508",
   photo: {
     /**
-     * Path under /public. The hotel beach with Rovinj across the bay: Iryna sent
-     * this photo in Telegram on 2026-12-17 as a photo of the hotel. It is not
-     * from a stock site; source and licence are hers to confirm, so no credit.
+     * Path under /public. The hotel beach under pine trees: Iryna sent this
+     * photo in Telegram on 2026-12-17 as a photo of the hotel. It is not from
+     * a stock site; source and licence are hers to confirm, so no credit.
      */
-    src: "/images/deal-of-the-day/amarin-beach.jpg",
-    alt: "Пляж готелю Amarin серед сосен, через затоку видно Ровінь",
-    width: 1280,
-    height: 647,
+    src: "/images/deal-of-the-day/amarin-pine-beach.jpg",
+    alt: "Пляж готелю Amarin під соснами: шезлонги, парасольки й прозоре море",
+    width: 1024,
+    height: 666,
   },
 };
