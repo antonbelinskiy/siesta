@@ -33,15 +33,14 @@ export const dealOfTheDay = {
   /** Booking phone from Iryna's message; must be one of site.phones. */
   phoneHref: "tel:+380677671508",
   photo: {
-    /** Path under /public. Rovinj old town near the hotel, not the hotel itself. */
-    src: "/images/deal-of-the-day/rovinj-harbour.jpg",
-    alt: "Старе місто Ровіня з дзвіницею над морем, човни в гавані",
-    width: 2400,
-    height: 1600,
-    credit: {
-      author: "Vjekoslav Domanović",
-      sourceUrl: "https://unsplash.com/photos/17oYwin4J48",
-      license: "Unsplash License",
-    },
+    /**
+     * Path under /public. The hotel's kids' play area: Iryna sent this photo in
+     * Telegram on 2026-12-17 as a photo of the hotel. It is not from a stock
+     * site; source and licence are hers to confirm, so it has no credit.
+     */
+    src: "/images/deal-of-the-day/amarin-kids-nets.jpg",
+    alt: "Діти граються у великій ігровій зоні з сіток у готелі Amarin",
+    width: 1280,
+    height: 853,
   },
 };
